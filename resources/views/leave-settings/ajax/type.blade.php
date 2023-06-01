@@ -32,22 +32,10 @@
                         @endif
                     </td>
                     <td>
-                        <ol class="pl-3">
-                            @foreach ($departments as $department)
-                                @if(!is_null($leaveType->department) && in_array($department->id, json_decode($leaveType->department)))
-                                    <li>{{$department->team_name}}</li>
-                                @endif
-                            @endforeach
-                        </ol>
+                      
                     </td>
                     <td>
-                        <ol class="pl-3">
-                            @foreach ($designations as $designation)
-                                @if(!is_null($leaveType->designation) && in_array($designation->id, json_decode($leaveType->designation)))
-                                    <li>{{$designation->name}}</li>
-                                @endif
-                            @endforeach
-                        </ol>
+                      
                     </td>
                     <td class="text-right">
                         <div class="task_view">
