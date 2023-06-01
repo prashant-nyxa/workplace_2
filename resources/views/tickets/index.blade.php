@@ -105,7 +105,7 @@
                                     @foreach ($groups as $group)
                                         <optgroup label="{{ mb_ucwords($group->group_name) }}">
                                             @foreach ($group->enabledAgents as $agent)
-                                                <x-user-option :user="$agent->user" :selected="(request('agent') == $agent->user->id) || (request('agent') == 'me' && $agent->user->id == user()->id)" />
+                                                
                                             @endforeach
                                         </optgroup>
                                     @endforeach

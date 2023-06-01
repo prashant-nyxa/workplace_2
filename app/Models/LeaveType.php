@@ -164,7 +164,7 @@ class LeaveType extends BaseModel
         (!is_null($leave->gender) && in_array($leave->usergender, json_decode($leave->gender))) &&
         (!is_null($leave->marital_status) && in_array($leave->maritalStatus, json_decode($leave->marital_status))) &&
         (!is_null($leave->department) && in_array($leave->employee_department, json_decode($leave->department))) &&
-        (!is_null($leave->designation) && in_array($leave->employee_designation, json_decode($leave->designation))) &&
+        // (!is_null($leave->designation) && in_array($leave->employee_designation, json_decode($leave->designation))) &&
         (!is_null($leave->role) && array_intersect($userRole, json_decode($leaveRole))) &&
         (is_null($leave->effective_after) || $currentDate > $effectiveDate)){ /** @phpstan-ignore-line */
             return true;
