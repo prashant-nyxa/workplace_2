@@ -42,7 +42,7 @@ class SlackSetting extends BaseModel
             return $this->company->logo_url;
         }
 
-        return asset_url('slack-logo/' . $this->slack_logo);
+        return asset_url_local_s3('slack-logo/' . $this->slack_logo);
     }
 
     public static function setting()

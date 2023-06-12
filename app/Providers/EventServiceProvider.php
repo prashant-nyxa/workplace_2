@@ -62,7 +62,9 @@ use App\Events\TicketReplyEvent;
 use App\Events\TicketRequesterEvent;
 use App\Events\TimeTrackerReminderEvent;
 use App\Events\DiscussionMentionEvent;
+use App\Events\EventInviteMentionEvent;
 use App\Events\HolidayEvent;
+use App\Events\NewMentionChatEvent;
 use App\Events\ProjectNoteEvent;
 use App\Events\ProjectNoteMentionEvent;
 use App\Events\TaskNoteMentionEvent;
@@ -129,6 +131,8 @@ use App\Listeners\TicketReplyListener;
 use App\Listeners\TicketRequesterListener;
 use App\Listeners\TimeTrackerReminderListener;
 use App\Listeners\DiscussionMentionListener;
+use App\Listeners\EventInviteMentionListener;
+use App\Listeners\NewMentionChatListener;
 use App\Listeners\ProjectNoteListener;
 use App\Listeners\ProjectNoteMentionListener;
 use App\Listeners\TaskNoteMentionListener;
@@ -418,6 +422,7 @@ use App\Observers\UnitTypeObserver;
 use App\Observers\UniversalSearchObserver;
 use App\Observers\UserActivityObserver;
 use App\Observers\UserchatFileObserver;
+use App\Observers\UserChatObserver;
 use App\Observers\UserInvitationObserver;
 use App\Observers\UserLeadboardSettingObserver;
 use App\Observers\UserObserver;
@@ -448,6 +453,7 @@ class EventServiceProvider extends ServiceProvider
         NewIssueEvent::class => [NewIssueListener::class],
         LeaveEvent::class => [LeaveListener::class],
         NewChatEvent::class => [NewChatListener::class],
+        NewMentionChatEvent::class => [NewMentionChatListener::class],
         NewNoticeEvent::class => [NewNoticeListener::class],
         NewPaymentEvent::class => [NewPaymentListener::class],
         NewProjectMemberEvent::class => [NewProjectMemberListener::class],
@@ -501,6 +507,8 @@ class EventServiceProvider extends ServiceProvider
         ClockInEvent::class => [ClockInListener::class],
         HolidayEvent::class => [HolidayListener::class],
         EstimateAcceptedEvent::class => [EstimateAcceptedListener::class],
+        EventInviteMentionEvent::class => [EventInviteMentionListener::class],
+
 
     ];
 
@@ -649,7 +657,8 @@ class EventServiceProvider extends ServiceProvider
         UnitType::class => [UnitTypeObserver::class],
         LanguageSetting::class => [LanguageSettingObserver::class],
         GlobalSetting::class => [GlobalSettingObserver::class],
-        CustomLinkSetting::class => [CustomLinkSettingObserver::class]
+        CustomLinkSetting::class => [CustomLinkSettingObserver::class],
+
     ];
 
 }

@@ -37,24 +37,24 @@ class TaskCommentObserver
         if (request()->mention_user_id != null && request()->mention_user_id != '') {
 
             $comment->mentionUser()->sync(request()->mention_user_id);
-            $task_users = json_decode($task->taskUsers->pluck('user_id'));
-            $mention_ids = json_decode($comment->mentionComment->pluck('user_id'));
+            $taskUsers = json_decode($task->taskUsers->pluck('user_id'));
+            $mentionIds = json_decode($comment->mentionComment->pluck('user_id'));
 
-            $mention_userId = array_intersect($mention_ids, $task_users);
+            $mentionUserId = array_intersect($mentionIds, $taskUsers);
 
-            if ($mention_userId != null && $mention_userId != '') {
+            if ($mentionUserId != null && $mentionUserId != '') {
 
-                event(new TaskCommentMentionEvent($task, $comment, $mention_userId));
+                event(new TaskCommentMentionEvent($task, $comment, $mentionUserId));
 
             }
 
-            $unmention_ids = array_diff($task_users, $mention_ids);
+            $unmentionIds = array_diff($taskUsers, $mentionIds);
 
-            if ($unmention_ids != null && $unmention_ids != '') {
+            if ($unmentionIds != null && $unmentionIds != '') {
 
-                $task_users_comment = User::whereIn('id', $unmention_ids)->get();
+                $taskUsersComment = User::whereIn('id', $unmentionIds)->get();
 
-                event(new TaskCommentEvent($task, $comment, $task_users_comment, 'null'));
+                event(new TaskCommentEvent($task, $comment, $taskUsersComment, 'null'));
 
             }
 
@@ -75,17 +75,17 @@ class TaskCommentObserver
 
     public function updating(TaskComment $comment)
     {
-        $mentioned_user = MentionUser::where('task_comment_id', $comment->id)->pluck('user_id');
-        $request_mention_ids = request()->mention_user_id;
+        $mentionedUser = MentionUser::where('task_comment_id', $comment->id)->pluck('user_id');
+        $requestMentionIds = request()->mention_user_id;
         $newMention = [];
         $comment->mentionUser()->sync(request()->mention_user_id);
 
-        if ($request_mention_ids != null) {
+        if ($requestMentionIds != null) {
 
-            foreach ($request_mention_ids as $value) {
+            foreach ($requestMentionIds as $value) {
 
-                if (($mentioned_user) != null) {
-                    if (!in_array($value, json_decode($mentioned_user))) {
+                if (($mentionedUser) != null) {
+                    if (!in_array($value, json_decode($mentionedUser))) {
 
                         $newMention[] = $value;
                     }

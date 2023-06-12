@@ -344,11 +344,11 @@
                 },
                 paramName: "file",
                 maxFilesize: DROPZONE_MAX_FILESIZE,
-                maxFiles: 10,
+                maxFiles: DROPZONE_MAX_FILES,
                 autoProcessQueue: false,
                 uploadMultiple: true,
                 addRemoveLinks: true,
-                parallelUploads: 10,
+                parallelUploads: DROPZONE_MAX_FILES,
                 acceptedFiles: DROPZONE_FILE_ALLOW,
                 init: function () {
                     myDropzone = this;
@@ -361,13 +361,35 @@
             myDropzone.on('uploadprogress', function () {
                 $.easyBlockUI();
             });
-            myDropzone.on('completemultiple', function () {
+            myDropzone.on('queuecomplete', function () {
                 var msgs = "@lang('messages.updateSuccess')";
                 var redirect_url = $('#redirect_url').val();
                 if (redirect_url != '') {
                     window.location.href = decodeURIComponent(redirect_url);
                 }
                 window.location.href = "{{ route('projects.index') }}"
+            });
+            myDropzone.on('removedfile', function () {
+                var grp = $('div#file-upload-dropzone').closest(".form-group");
+                var label = $('div#file-upload-box').siblings("label");
+                $(grp).removeClass("has-error");
+                $(label).removeClass("is-invalid");
+            });
+            myDropzone.on('error', function (file, message) {
+                myDropzone.removeFile(file);
+                var grp = $('div#file-upload-dropzone').closest(".form-group");
+                var label = $('div#file-upload-box').siblings("label");
+                $(grp).find(".help-block").remove();
+                var helpBlockContainer = $(grp);
+
+                if (helpBlockContainer.length == 0) {
+                    helpBlockContainer = $(grp);
+                }
+
+                helpBlockContainer.append('<div class="help-block invalid-feedback">' + message + '</div>');
+                $(grp).addClass("has-error");
+                $(label).addClass("is-invalid");
+
             });
         }
 
@@ -382,8 +404,8 @@
                 return selected + " {{ __('app.membersSelected') }} ";
             }
         });
-
-        quillImageLoad('#project_summary');
+        var userValues = @json($userData);
+        quillMention(userValues, '#project_summary');
 
         if (add_project_note_permission == 'all' || add_project_note_permission == 'added') {
 

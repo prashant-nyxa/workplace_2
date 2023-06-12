@@ -151,4 +151,14 @@ class Ticket extends BaseModel
         return $totalReply == 1 || ($totalReply == $selfReplyCount) ? '<'.$tag.' class="mb-0"><span class="badge badge-secondary mr-1 bg-dark-green">' . __('app.new') . '</span></'.$tag.'>' : '';
     }
 
+    public function mentionUser(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'mention_users')->withoutGlobalScope(ActiveScope::class)->using(MentionUser::class);
+    }
+
+    public function ticketMention(): HasMany
+    {
+        return $this->hasMany(MentionUser::class, 'ticket_id');
+    }
+
 }

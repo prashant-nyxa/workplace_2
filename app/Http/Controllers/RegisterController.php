@@ -2,22 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\NewUserRegistrationViaInviteEvent;
+use App\Models\Role;
+use App\Models\User;
 use App\Helper\Reply;
-use App\Http\Requests\User\AcceptInviteRequest;
-use App\Http\Requests\User\AccountSetupRequest;
-use App\Models\EmployeeDetails;
+use App\Models\Company;
 use App\Models\Permission;
 use App\Models\PermissionRole;
 use App\Models\PermissionType;
-use App\Models\Role;
-use App\Models\Company;
-use App\Models\UniversalSearch;
-use App\Models\User;
 use App\Models\UserInvitation;
 use App\Models\UserPermission;
-use Illuminate\Support\Facades\Auth;
+use App\Models\EmployeeDetails;
+use App\Models\UniversalSearch;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\User\AcceptInviteRequest;
+use App\Http\Requests\User\AccountSetupRequest;
+use App\Events\NewUserRegistrationViaInviteEvent;
+use Symfony\Component\Mailer\Exception\TransportException;
 
 class RegisterController extends Controller
 {
@@ -109,7 +110,7 @@ class RegisterController extends Controller
             Auth::login($user);
 
             return Reply::success(__('messages.signupSuccess'));
-        } catch (\Swift_TransportException $e) {
+        } catch (TransportException $e) {
             // Rollback Transaction
             DB::rollback();
 

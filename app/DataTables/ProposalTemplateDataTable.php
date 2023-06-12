@@ -47,14 +47,14 @@ class ProposalTemplateDataTable extends BaseDataTable
                 $action .= ' <a href="' . route('proposal-template.show', [$row->id]) . '" class="dropdown-item"><i class="fa fa-eye mr-2"></i>' . __('app.view') . '</a>';
 
                 if ($this->addProposalPermission == 'all' || $this->addProposalPermission == 'added') {
-                    $action .= '<a class="dropdown-item openRightModal" href="' . route('proposals.create') . '?template=' . $row->id . '">
+                    $action .= '<a class="dropdown-item" href="' . route('proposals.create') . '?template=' . $row->id . '">
                         <i class="fa fa-plus mr-2"></i>
                         ' . trans('app.create') . ' ' . trans('app.menu.proposal') . '
                     </a>';
                 }
 
                 if ($this->manageProposalTemplate == 'all' || $this->manageProposalTemplate == 'added') {
-                    $action .= '<a class="dropdown-item openRightModal" href="' . route('proposal-template.edit', [$row->id]) . '">
+                    $action .= '<a class="dropdown-item" href="' . route('proposal-template.edit', [$row->id]) . '">
                             <i class="fa fa-edit mr-2"></i>
                             ' . trans('app.edit') . '
                         </a>';
@@ -144,7 +144,7 @@ class ProposalTemplateDataTable extends BaseDataTable
         return [
             '#' => ['data' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false, 'visible' => false, 'title' => '#'],
             __('app.id') => ['data' => 'id', 'name' => 'id', 'title' => __('app.id')],
-            __('modules.proposals.name') => ['data' => 'name', 'name' => 'name', 'title' => __('modules.proposal.name')],
+            __('modules.proposal.name') => ['data' => 'name', 'name' => 'name', 'title' => __('modules.proposal.name')],
             __('modules.invoices.total') => ['data' => 'total', 'name' => 'total', 'title' => __('modules.invoices.total')],
             __('app.date') => ['data' => 'created_at', 'name' => 'created_at', 'title' => __('app.date')],
             Column::computed('action', __('app.action'))

@@ -102,6 +102,9 @@
                         $('#client_list_id').html('<option value="">--</option>' +
                             response.teamData);
                         $('#client_list_id').selectpicker('refresh');
+                        $('#project_id').html(response.project);
+                        $('#project_id').selectpicker('refresh');
+
                     }
                     $(MODAL_DEFAULT).modal('hide');
                 }

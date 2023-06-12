@@ -97,8 +97,7 @@ $addProductPermission = user()->permission('add_product');
             <div class="col-md-3">
                 <div class="form-group c-inv-select mb-4">
                 <x-forms.input-group>
-                    <select class="form-control select-picker" data-live-search="true" data-size="8" id="add-products">
-                        <option value="">{{ __('app.select') . ' ' . __('app.product') }}</option>
+                    <select class="form-control select-picker" data-live-search="true" data-size="8" id="add-products" title="{{ __('app.menu.selectProduct') }}">
                         @foreach ($products as $item)
                             <option data-content="{{ $item->name }}" value="{{ $item->id }}">
                                 {{ $item->name }}</option>
@@ -111,7 +110,7 @@ $addProductPermission = user()->permission('add_product');
                     </x-slot>
                     @if ($addProductPermission == 'all' || $addProductPermission == 'added')
                         <x-slot name="append">
-                            <a href="{{ route('products.create') }}" data-redirect-url="{{ url()->full() }}"
+                            <a href="{{ route('products.create') }}" data-redirect-url="no"
                                 class="btn btn-outline-secondary border-grey openRightModal"
                                 data-toggle="tooltip" data-original-title="{{ __('app.add').' '.__('modules.dashboard.newproduct') }}">@lang('app.add')</a>
                         </x-slot>
@@ -444,8 +443,8 @@ $addProductPermission = user()->permission('add_product');
 
                         if (response.data.clientDetails.shipping_address === null) {
                             var addShippingLink =
-                                `<a href="javascript:;" class="text-capitalize" id="show-shipping-field"><i class="f-12 mr-2 fa fa-plus"></i>@lang("
-                            app.addShippingAddress ")</a>`;
+                                `<a href="javascript:;" class="text-capitalize" id="show-shipping-field"><i class="f-12 mr-2 fa fa-plus"></i>
+                                    @lang("app.addShippingAddress")</a>`;
                             $('#client_shipping_address').html(addShippingLink);
                         } else {
                             $('#client_shipping_address').html(nl2br(response.data
@@ -588,7 +587,7 @@ $addProductPermission = user()->permission('add_product');
             calculateTotal();
         });
 
-        $('#saveOrderForm').on('change', '.type, #discount_type', function() {
+        $('#saveOrderForm').on('change', '.type, #discount_type, #calculate_tax', function() {
             var quantity = $(this).closest('.item-row').find('.quantity').val();
             var perItemCost = $(this).closest('.item-row').find('.cost_per_item').val();
             var amount = (quantity * perItemCost);

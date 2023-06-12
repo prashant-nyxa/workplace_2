@@ -611,10 +611,12 @@ class EstimateController extends AccountBaseController
             Files::createDirectoryIfNotExist('estimate/accept');
 
             File::put(public_path() . '/' . Files::UPLOAD_FOLDER . '/estimate/accept/' . $imageName, base64_decode($image));
+            Files::uploadLocalFile($imageName, 'estimate/accept', $estimate->company_id);
+            
         }
         else {
             if ($request->hasFile('image')) {
-                $imageName = Files::upload($request->image, 'estimate/accept/', 300);
+                $imageName = Files::uploadLocalOrS3($request->image, 'estimate/accept/', 300);
             }
         }
 

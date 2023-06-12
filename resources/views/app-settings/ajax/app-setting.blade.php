@@ -16,13 +16,13 @@
             <x-forms.select fieldId="time_format" :fieldLabel="__('modules.accountSettings.timeFormat')"
                             fieldName="time_format" search="true">
                 <option value="h:i A" @if (companyOrGlobalSetting()->time_format == 'h:i A') selected @endif>
-                    12 Hour ({{ now(companyOrGlobalSetting()->timezone)->translatedFormat('h:i A') }})
+                    12 @lang('app.hour') ({{ now(companyOrGlobalSetting()->timezone)->translatedFormat('h:i A') }})
                 </option>
                 <option value="h:i a" @if (companyOrGlobalSetting()->time_format == 'h:i a') selected @endif>
-                    12 Hour ({{ now(companyOrGlobalSetting()->timezone)->translatedFormat('h:i a') }})
+                    12 @lang('app.hour') ({{ now(companyOrGlobalSetting()->timezone)->translatedFormat('h:i a') }})
                 </option>
                 <option value="H:i" @if (companyOrGlobalSetting()->time_format == 'H:i') selected @endif>
-                    24 Hour ({{ now(companyOrGlobalSetting()->timezone)->translatedFormat('H:i') }})
+                    24 @lang('app.hour') ({{ now(companyOrGlobalSetting()->timezone)->translatedFormat('H:i') }})
                 </option>
             </x-forms.select>
         </div>

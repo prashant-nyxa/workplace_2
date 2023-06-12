@@ -725,9 +725,10 @@ class HomeController extends Controller
         $this->pageTitle = 'modules.ticketForm';
         $this->withLogo = \request()->get('with_logo');
         $this->styled = \request()->get('styled');
-        $this->groups = TicketGroup::where('company_id', $this->company->id)->get();
 
         $this->company = Company::where('hash', $id)->firstOrFail();
+
+        $this->groups = TicketGroup::where('company_id', $this->company->id)->get();
         $this->ticketFormFields = TicketCustomForm::with('customField')
             ->where('company_id', $this->company->id)
             ->where('status', 'active')
@@ -821,7 +822,7 @@ class HomeController extends Controller
             $ticket->updateCustomFieldData($request->custom_fields_data);
         }
 
-        return Reply::success(__('messages.recordSaved'));
+        return Reply::success(__('messages.ticketCreateSuccess'));
     }
 
     public function validateGoogleRecaptcha($googleRecaptchaResponse)
@@ -987,10 +988,11 @@ class HomeController extends Controller
                 Files::createDirectoryIfNotExist('proposal/sign');
 
                 File::put(public_path() . '/' . Files::UPLOAD_FOLDER . '/proposal/sign/' . $imageName, base64_decode($image));
+                Files::uploadLocalFile($imageName, 'proposal/sign', $this->proposal->company_id);
             }
             else {
                 if ($request->hasFile('image')) {
-                    $imageName = Files::upload($request->image, 'proposal/sign', 300);
+                    $imageName = Files::uploadLocalOrS3($request->image, 'proposal/sign', 300);
                 }
             }
 
@@ -1141,7 +1143,7 @@ class HomeController extends Controller
     {
         $this->imageUrl = request()->image_url;
 
-        return view('invoices.ajax.show_image', $this->data);
+        return view('front.image.show_image', $this->data);
     }
 
     public function syncPermissions()

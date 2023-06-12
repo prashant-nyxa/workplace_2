@@ -3,10 +3,13 @@
 namespace App\Providers;
 
 use App\Models\Company;
+use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\CarbonInterval;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Cashier\Cashier;
+use Laravel\Sanctum\Sanctum;
+use Modules\RestAPI\Entities\PersonalAccessToken;
 use function config;
 
 class AppServiceProvider extends ServiceProvider
@@ -21,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
     public function register()
     {
         Cashier::ignoreMigrations();
+        Sanctum::ignoreMigrations();
 
         if (config('app.redirect_https')) {
             $this->app['request']->server->set('HTTPS', true);
@@ -29,9 +33,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot()
     {
-
         Cashier::useCustomerModel(Company::class);
-
 
         if (config('app.redirect_https')) {
             \URL::forceScheme('https');
@@ -40,7 +42,7 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
 
         if (app()->environment('development')) {
-            $this->app->register(\Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider::class);
+            $this->app->register(IdeHelperServiceProvider::class);
         }
 
         CarbonInterval::macro('formatHuman', function ($totalMinutes, $seconds = false): string {

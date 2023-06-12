@@ -9,6 +9,7 @@ use App\Models\Notification;
 use App\Models\UniversalSearch;
 use App\Models\TicketAgentGroups;
 use App\Events\TicketRequesterEvent;
+use App\Models\User;
 
 class TicketObserver
 {
@@ -43,26 +44,41 @@ class TicketObserver
 
     public function created(Ticket $model)
     {
+
         if (!isRunningInConsoleOrSeeding()) {
             // Send admin notification
-            event(new TicketEvent($model, 'NewTicket'));
+            if (request()->mention_user_ids != '' || request()->mention_user_ids != null){
+                $model->mentionUser()->sync(request()->mention_user_ids);
+                $mentionArray = explode(',', request()->mention_user_ids);
+                $mentionUserIds = array_intersect($mentionArray, array(request()->agent_id));
+                $unmentionIds = array_diff([request()->agent_id], $mentionArray);
+                $mentionUserIds = $mentionUserIds ?: $mentionArray;
+                $userDetails = User::whereIn('id', $mentionArray)->get();
 
-            if ($model->requester) {
-                event(new TicketRequesterEvent($model, $model->requester));
+                event(new TicketEvent($model, $userDetails, 'MentionTicketAgent'));
+
+                if ($unmentionIds != null && $unmentionIds != '' && $model->agent_id != '') {
+                    event(new TicketEvent($model, User::whereIn('id', $unmentionIds)->get(), 'TicketAgent'));
+
+                }
+
+            } else {
+                event(new TicketEvent($model, null, 'NewTicket'));
             }
 
-            if ($model->agent_id != '') {
-                event(new TicketEvent($model, 'TicketAgent'));
+            if ($model->requester) {
+
+                event(new TicketRequesterEvent($model, null, $model->requester));
             }
 
             request()->assign_group ? $group_id = request()->assign_group : $group_id = request()->group_id;
 
-            $agentGroupData = TicketAgentGroups::where('company_id', company()->id)
+            $agentGroupData = TicketAgentGroups::where('company_id', $model->company_id)
                 ->where('status', 'enabled')
                 ->where('group_id', $group_id)
                 ->pluck('agent_id')
                 ->toArray();
-            $ticketData = $model->where('company_id', company()->id)
+            $ticketData = $model->where('company_id', $model->company_id)
                 ->where('group_id', $group_id)
                 ->whereIn('agent_id', $agentGroupData)
                 ->whereIn('status', ['open', 'pending'])
@@ -109,7 +125,7 @@ class TicketObserver
     {
         if (!isRunningInConsoleOrSeeding()) {
             if ($ticket->isDirty('agent_id') && $ticket->agent_id != '') {
-                event(new TicketEvent($ticket, 'TicketAgent'));
+                event(new TicketEvent($ticket, null, 'TicketAgent'));
             }
         }
     }

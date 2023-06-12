@@ -18,7 +18,7 @@
     }
 </style>
 <div class="modal-header">
-    <h5 class="modal-title" id="modelHeading">Move files from local to aws</h5>
+    <h5 class="modal-title" id="modelHeading">@lang('app.moveFilesToCloud')</h5>
     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
             aria-hidden="true">×</span></button>
 </div>
@@ -85,7 +85,7 @@
         @else
             <div class="mt-3">
                 <x-alert type="info" icon="info-circle">
-                    @lang('messages.allFilesMovedtoAws')
+                    @lang('messages.allFilesMovedToCloud')
                 </x-alert>
             </div>
         @endif

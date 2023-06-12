@@ -561,17 +561,17 @@ class EmployeeShiftScheduleController extends AccountBaseController
 
     public function bulkData($request, $date, $userData, $userId, $insertData, $holidays, $officeOpenDays)
     {
-        if ($date->greaterThanOrEqualTo($userData->employeeDetail->joining_date) && !in_array($date->format('Y-m-d'), $holidays) && $officeOpenDays && in_array($date->dayOfWeek, $officeOpenDays)) {
+        if ($date->greaterThanOrEqualTo($userData->employeeDetail->joining_date) && !in_array($date->format('Y-m-d'), $holidays) && (is_null($officeOpenDays) || (is_array($officeOpenDays) && in_array($date->dayOfWeek, $officeOpenDays)))) {
             $insertData += 1;
 
-            $shift = new EmployeeShiftSchedule;
+            $shift = EmployeeShiftSchedule::where('user_id', $userId)->where('date', $date->format('Y-m-d'))->first() ?? new EmployeeShiftSchedule();
             $shift->user_id = $userId;
             $shift->date = $date->format('Y-m-d');
             $shift->employee_shift_id = $request->shift;
             $shift->added_by = user()->id;
             $shift->last_updated_by = user()->id;
             $shift->remarks = $request->remarks;
-            $shift->save();
+            $shift->saveQuietly();
 
             if ($request->hasFile('file')) {
                 $fileName = Files::uploadLocalOrS3($request->file, 'employee-shift-file/' . $shift->id);

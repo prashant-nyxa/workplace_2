@@ -78,7 +78,7 @@ $addProductPermission = user()->permission('add_product');
                         </div>
                     </div>
 
-                    
+
                     <!-- FREQUENCY END -->
                 </div>
                 <!-- INVOICE NUMBER, DATE, DUE DATE, FREQUENCY END -->
@@ -503,7 +503,7 @@ $addProductPermission = user()->permission('add_product');
                 calculateTotal();
             });
 
-            $('#saveInvoiceForm').on('change', '.type, #discount_type', function() {
+            $('#saveInvoiceForm').on('change', '.type, #discount_type, #calculate_tax', function() {
                 var quantity = $(this).closest('.item-row').find('.quantity').val();
                 var perItemCost = $(this).closest('.item-row').find('.cost_per_item').val();
                 var amount = (quantity * perItemCost);

@@ -2,7 +2,6 @@
 
 namespace App\DataTables;
 
-use App\DataTables\BaseDataTable;
 use App\Models\Notice;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -87,7 +86,7 @@ class NoticeBoardDataTable extends BaseDataTable
             ->editColumn(
                 'to',
                 function ($row) {
-                    return ucfirst($row->to);
+                    return __('app.'. $row->to);
                 }
             )
             ->addIndexColumn()
@@ -129,7 +128,8 @@ class NoticeBoardDataTable extends BaseDataTable
 
                 if ($this->user && $this->user->employeeDetail && $this->user->employeeDetail->department) {
                     $departmentId = $this->user->employeeDetail->department->id;
-                    $query->where('department_id', $departmentId);
+                    $query->whereNull('department_id');
+                    $query->orWhere('department_id', $departmentId);
                 }
             });
         }

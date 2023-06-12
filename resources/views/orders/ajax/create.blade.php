@@ -539,7 +539,7 @@
 <!-- CREATE INVOICE END -->
 <script>
     $(document).ready(function() {
-        
+
         const hsn_status = {{ $invoiceSetting->hsn_sac_code_show }};
         const defaultClient = "{{ request('client_id') }}";
 
@@ -815,7 +815,7 @@
             calculateTotal();
         });
 
-        $('#saveInvoiceForm').on('change', '.type, #discount_type', function() {
+        $('#saveInvoiceForm').on('change', '.type, #discount_type, #calculate_tax', function() {
             var quantity = $(this).closest('.item-row').find('.quantity').val();
             var perItemCost = $(this).closest('.item-row').find('.cost_per_item').val();
             var amount = (quantity * perItemCost);

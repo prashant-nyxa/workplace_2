@@ -227,8 +227,8 @@ return [
         Illuminate\View\ViewServiceProvider::class,
         \App\Providers\TranslateSettingConfigProvider::class,
         \Illuminate\Mail\MailServiceProvider::class,
-        \App\Providers\SmtpConfigProvider::class,
         \App\Providers\FileStorageCustomConfigProvider::class,
+        \App\Providers\SmtpConfigProvider::class,
 
         /*
          * Package Service Providers...

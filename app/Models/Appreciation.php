@@ -59,12 +59,12 @@ class Appreciation extends BaseModel
 
     public function awardTo(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'award_to');
+        return $this->belongsTo(User::class, 'award_to')->withoutGlobalScope(ActiveScope::class);
     }
 
     public function addedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'added_by');
+        return $this->belongsTo(User::class, 'added_by')->withoutGlobalScope(ActiveScope::class);
     }
 
     public function award(): BelongsTo

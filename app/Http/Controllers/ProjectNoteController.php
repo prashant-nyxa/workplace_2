@@ -37,9 +37,9 @@ class ProjectNoteController extends AccountBaseController
 
         $userData = [];
 
-        $users_data = $this->employees;
+        $usersData = $this->employees;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
 
             $url = route('employees.show', [$user->id]);
 
@@ -145,9 +145,9 @@ class ProjectNoteController extends AccountBaseController
         $this->projectId = $this->note->project_id;
         $projectuserData = [];
 
-        $users_data = $this->note->project->projectMembers;
+        $usersData = $this->note->project->projectMembers;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
             $url = route('employees.show', [$user->id]);
 
             $projectuserData[] = ['id' => $user->id, 'value' => $user->name, 'image' => $user->image_url, 'link' => $url];

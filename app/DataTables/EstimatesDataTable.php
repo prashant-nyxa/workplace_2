@@ -78,7 +78,7 @@ class EstimatesDataTable extends BaseDataTable
                     || ($this->editEstimatePermission == 'owned' && $row->client_id == user()->id)
                     || ($this->editEstimatePermission == 'both' && ($row->client_id == user()->id || $row->added_by == user()->id))
                 ) {
-                    $action .= '<a class="dropdown-item openRightModal" href="' . route('estimates.edit', [$row->id]) . '">
+                    $action .= '<a class="dropdown-item" href="' . route('estimates.edit', [$row->id]) . '">
                             <i class="fa fa-edit mr-2"></i>
                             ' . trans('app.edit') . '
                         </a>';

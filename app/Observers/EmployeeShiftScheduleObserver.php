@@ -61,7 +61,7 @@ class EmployeeShiftScheduleObserver
             $employeeShiftSchedule->last_updated_by = user()->id;
         }
 
-        if (!isRunningInConsoleOrSeeding() && user()) {
+        if (!isRunningInConsoleOrSeeding() && user() && request()->employee_shift_id) {
             $shift = EmployeeShift::findOrFail(request()->employee_shift_id);
 
         }

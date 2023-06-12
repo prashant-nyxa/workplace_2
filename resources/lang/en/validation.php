@@ -255,7 +255,7 @@ return array(
         'rate_percent' => 'rate percent',
         'status' => 'status',
         'order_date' => 'order date',
-        'ticket_subject' => 'ticket subject',
+        'ticket_subject' => 'subject',
         'ticket_description' => 'ticket description',
         'message' => 'message',
         'type' => 'type',
@@ -306,7 +306,6 @@ return array(
         'language_code' => 'language code',
         'flag' => 'flag',
         'additional_description' => 'additional description',
-        'consent_description' => 'consent description',
         'full_name' => 'full name',
         'allow_email' => 'allow email',
         'email_domain' => 'email domain',
@@ -339,6 +338,6 @@ return array(
         'work_from_type' => 'work from type',
         'label_name' => 'label name',
         'has_heading' => 'has heading',
-        'effective_after' => 'Effective After'
+        'effective_after' => 'Effective After',
     ],
 );

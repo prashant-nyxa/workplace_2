@@ -205,8 +205,8 @@ class ProjectTimeLog extends BaseModel
             $secs = '0' . $secs;
         }
         
-        $hours = floor($minutes / 60);
-        $minutes = ($minutes % 60);
+        $hours = floor((int)$minutes / 60);
+        $minutes = ((int)$minutes % 60);
 
         return sprintf('%02d:%02d:%02d', $hours, $minutes, $secs);
     }

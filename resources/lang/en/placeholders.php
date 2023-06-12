@@ -2,6 +2,10 @@
 
 return array(
     'knowledgeBase' => 'Update your profile picture',
+    'noneSelectedText' => 'Nothing selected',
+    'noneResultsText' => 'No results matched {0}',
+    'selectAllText' => 'Select All',
+    'deselectAllText' => 'Deselect All',
     'writeshortcode' => 'Project unique short code',
     'taskshortcode' => 'Task unique short code',
     'name' => 'e.g. John Doe',
@@ -130,5 +134,6 @@ return array(
     'select2Min' => 'Please enter 2 or more characters',
     'searchForProjects' => 'Search for projects',
     'min' => 'Min',
-    'max' => 'Max'
+    'max' => 'Max',
+    'consent_description' => 'consent description',
 );

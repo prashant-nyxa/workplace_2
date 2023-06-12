@@ -109,8 +109,7 @@ $manageAwardPermission = user()->permission('manage_award');
                 @if($viewAppreciationPermission != 'none')
                     <a href="{{ route('appreciations.index') }}" class="btn btn-secondary f-14 btn-active" data-toggle="tooltip"
                        data-original-title="@lang('app.menu.appreciation')"><i class="side-icon bi bi-trophy"></i></a>
-                @endif
-                @if($manageAwardPermission == 'all')
+              
                     <a href="{{ route('awards.index') }}" class="btn btn-secondary f-14" data-toggle="tooltip"
                        data-original-title="@lang('app.menu.award')"><i class="side-icon bi bi-award"></i></a>
                 @endif

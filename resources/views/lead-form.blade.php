@@ -253,7 +253,7 @@
                                                     <x-forms.checkbox
                                                         fieldId="optionsRadios{{ $key . $item->customField->id }}"
                                                         :fieldLabel="$value"
-                                                        fieldName="$item->field_name.'_'.$item->customField->id.'[]'"
+                                                        :fieldName="$item->field_name.'_'.$item->customField->id.'[]'"
                                                         :fieldValue="$value"
                                                         onchange="checkboxChange('checkbox-{{$item->customField->id}}', '{{$item->field_name.'_'.$item->customField->id}}')"
                                                         :fieldRequired="($item->required === 1) ? true : false"/>
@@ -385,6 +385,14 @@
             }
         })
     });
+
+    function checkboxChange(parentClass, id){
+        var checkedData = '';
+        $('.'+parentClass).find("input[type= 'checkbox']:checked").each(function () {
+            checkedData = (checkedData !== '') ? checkedData+', '+$(this).val() : $(this).val();
+        });
+        $('#'+id).val(checkedData);
+    }
 </script>
 
 @if($globalSetting->google_recaptcha_status == 'active' && $globalSetting->google_recaptcha_v2_status == 'active')

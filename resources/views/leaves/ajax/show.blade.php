@@ -39,7 +39,7 @@ $approveRejectPermission = user()->permission('approve_or_reject_leaves');
                                                     </a>
                                                 @elseif($reportingPermission == 'pre-approve' && !$leave->manager_status_permission)
                                                     <a data-leave-id="{{ $leave->id }}"
-                                                            data-leave-action="pre approved" data-user-id="{{ $leave->user_id }}" data-leave-type-id="{{ $leave->leave_type_id }}" class="dropdown-item leave-action-preapprove" href="javascript:;">
+                                                            data-leave-action="pre-approve" data-user-id="{{ $leave->user_id }}" data-leave-type-id="{{ $leave->leave_type_id }}" class="dropdown-item leave-action-preapprove" href="javascript:;">
                                                             <i class="fa fa-check mr-2"></i>
                                                             @lang('app.preApprove')
                                                     </a>
@@ -133,7 +133,7 @@ $approveRejectPermission = user()->permission('approve_or_reject_leaves');
                     <x-cards.data-row :label="__('modules.leaves.reason')" :value="$leave->reason" html="true" />
 
                     @if (!is_null($leave->manager_status_permission))
-                        <x-cards.data-row :label="__('modules.leaves.statusReport')" :value="ucfirst($leave->manager_status_permission)" html="true" />
+                        <x-cards.data-row :label="__('modules.leaves.statusReport')" :value="$leave->manager_status_permission==='pre-approve' ? __('modules.leaves.preApproved') : ''" html="true" />
                     @endif
 
                     <x-cards.data-row :label="__('app.status')" :value="$paidStatus" html="true" />

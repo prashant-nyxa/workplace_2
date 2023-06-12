@@ -100,11 +100,12 @@ $viewLeadPermission = user()->permission('view_lead');
             var agent = $('#filter_agent_id').val();
             var category_id = $('#filter_category_id').val();
             var source_id = $('#filter_source_id').val();
+            var date_filter_on = $('#date_filter_on').val();
 
             var url = "{{ route('leadboards.index') }}?startDate=" + encodeURIComponent(startDate) + '&endDate=' +
                 encodeURIComponent(endDate) + '&type=' + type + '&followUp=' + followUp + '&agent=' +
                 agent + '&category_id=' + category_id + '&source_id=' + source_id +
-                '&searchText=' + searchText  + '&min=' + min + '&max=' + max;
+                '&searchText=' + searchText  + '&min=' + min + '&max=' + max + '&date_filter_on=' + date_filter_on;
 
             $.easyAjax({
                 url: url,
@@ -143,13 +144,14 @@ $viewLeadPermission = user()->permission('view_lead');
             var category_id = $('#filter_category_id').val();
             var source_id = $('#filter_source_id').val();
             var searchText = $('#search-text-field').val();
+            var date_filter_on = $('#date_filter_on').val();
 
             var url = "{{ route('leadboards.load_more') }}?startDate=" + encodeURIComponent(startDate) +
                 '&endDate=' +
                 encodeURIComponent(endDate) + '&type=' + type + '&followUp=' + followUp + '&agent=' +
                 agent + '&category_id=' + category_id + '&source_id=' + source_id +
                 '&searchText=' + searchText + '&columnId=' + columnId + '&currentTotalTasks=' + currentTotalTasks +
-                '&totalTasks=' + totalTasks + '&min=' + min + '&max=' + max;
+                '&totalTasks=' + totalTasks + '&min=' + min + '&max=' + max + '&date_filter_on=' + date_filter_on;
 
             $.easyAjax({
                 url: url,

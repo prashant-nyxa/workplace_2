@@ -36,26 +36,26 @@ class DiscussionObserver
 
         $project = $discussion->project;
 
-            $mention_ids = explode(',', request()->mention_user_id);
+            $mentionIds = explode(',', request()->mention_user_id);
 
-            $project_users = json_decode($project->projectMembers->pluck('id'));
+            $projectUsers = json_decode($project->projectMembers->pluck('id'));
 
-            $mention_userId = array_intersect($mention_ids, $project_users);
+            $mentionUserId = array_intersect($mentionIds, $projectUsers);
 
-        if ($mention_userId != null && $mention_userId != '') {
+        if ($mentionUserId != null && $mentionUserId != '') {
 
-            $discussion->mentionUser()->sync($mention_ids);
+            $discussion->mentionUser()->sync($mentionIds);
 
-            event(new DiscussionMentionEvent($discussion, $mention_userId));
+            event(new DiscussionMentionEvent($discussion, $mentionUserId));
 
         } else {
 
-            $unmention_ids = array_diff($project_users, $mention_ids);
+            $unmentionIds = array_diff($projectUsers, $mentionIds);
 
-            if ($unmention_ids != null && $unmention_ids != '') {
+            if ($unmentionIds != null && $unmentionIds != '') {
 
-                $project_member = User::whereIn('id', $unmention_ids)->get();
-                event(new DiscussionEvent($discussion, $project_member));
+                $projectMember = User::whereIn('id', $unmentionIds)->get();
+                event(new DiscussionEvent($discussion, $projectMember));
 
             } else {
                 if (!isRunningInConsoleOrSeeding()) {

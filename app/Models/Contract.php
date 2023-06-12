@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Traits\HasCompany;
 use App\Scopes\ActiveScope;
 use App\Traits\CustomFieldsTrait;
-use App\Models\Contract as ModelsContract;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -125,7 +124,7 @@ class Contract extends BaseModel
 
     public function getImageUrlAttribute()
     {
-        return ($this->company_logo) ? asset_url('contract-logo/' . $this->company_logo) : $this->company->logo_url;
+        return ($this->company_logo) ? asset_url_local_s3('contract-logo/' . $this->company_logo) : $this->company->logo_url;
     }
 
     public function project(): BelongsTo
@@ -212,7 +211,7 @@ class Contract extends BaseModel
 
     public function getCompanySignatureAttribute()
     {
-        return asset_url('contract/sign/' . $this->company_sign);
+        return asset_url_local_s3('contract/sign/' . $this->company_sign);
     }
 
 }

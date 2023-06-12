@@ -15,15 +15,18 @@ use App\Models\Expense;
 use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\Project;
+use App\Models\SubTask;
 use App\Models\Currency;
 use App\Models\TaskFile;
 use App\Models\TaskUser;
 use App\Models\Discussion;
 use App\Models\Permission;
+use App\Models\BankAccount;
+use App\Models\MentionUser;
 use App\Models\ProjectFile;
 use App\Models\ProjectNote;
+use App\Models\SubTaskFile;
 use App\Scopes\ActiveScope;
-use App\Models\BankAccount;
 use App\Traits\ImportExcel;
 use Illuminate\Http\Request;
 use App\Models\ProjectMember;
@@ -65,8 +68,7 @@ use App\Http\Requests\Project\UpdateProject;
 use Maatwebsite\Excel\Imports\HeadingRowFormatter;
 use App\Http\Requests\Admin\Employee\ImportRequest;
 use App\Http\Requests\Admin\Employee\ImportProcessRequest;
-use App\Models\SubTask;
-use App\Models\SubTaskFile;
+use Symfony\Component\Mailer\Exception\TransportException;
 
 class ProjectController extends AccountBaseController
 {
@@ -92,7 +94,7 @@ class ProjectController extends AccountBaseController
     public function index(ProjectsDataTable $dataTable)
     {
         $viewPermission = user()->permission('view_projects');
-        abort_403(!in_array($viewPermission, ['all', 'added', 'owned', 'both']));
+        abort_403((!in_array($viewPermission, ['all', 'added', 'owned', 'both'])));
 
         if (!request()->ajax()) {
 
@@ -250,6 +252,20 @@ class ProjectController extends AccountBaseController
         else {
             $this->client = isset(request()->default_client) ? User::withoutGlobalScope(ActiveScope::class)->findOrFail(request()->default_client) : null;
         }
+
+        $userData = [];
+
+        $usersData = $this->employees;
+
+        foreach ($usersData as $user) {
+
+            $url = route('employees.show', [$user->id]);
+
+            $userData[] = ['id' => $user->id, 'value' => $user->name, 'image' => $user->image_url, 'link' => $url];
+
+        }
+
+        $this->userData = $userData;
 
         if (request()->ajax()) {
             $html = view('projects.ajax.create', $this->data)->render();
@@ -410,7 +426,7 @@ class ProjectController extends AccountBaseController
                 return Reply::dataOnly(['projectID' => $project->id, 'redirectUrl' => $redirectUrl]);
             }
 
-        } catch (\Swift_TransportException $e) {
+        } catch (TransportException $e) {
             // Rollback Transaction
             DB::rollback();
 
@@ -464,9 +480,9 @@ class ProjectController extends AccountBaseController
 
         $userData = [];
 
-        $users_data = $this->employees;
+        $usersData = $this->employees;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
 
             $url = route('employees.show', [$user->id]);
 
@@ -615,6 +631,7 @@ class ProjectController extends AccountBaseController
      */
     public function show($id)
     {
+
         $this->viewPermission = user()->permission('view_projects');
         $viewFilePermission = user()->permission('view_project_files');
         $this->viewMiroboardPermission = user()->permission('view_miroboard');
@@ -626,7 +643,7 @@ class ProjectController extends AccountBaseController
         $this->viewBurndownChartPermission = user()->permission('view_project_burndown_chart');
         $this->viewProjectMemberPermission = user()->permission('view_project_members');
 
-        $this->project = Project::with(['client', 'members', 'members.user','mentionNote', 'members.user.session', 'members.user.employeeDetail.designation', 'milestones' => function ($q) use ($viewMilestonePermission) {
+        $this->project = Project::with(['client', 'members', 'members.user','mentionProject', 'members.user.session', 'members.user.employeeDetail.designation', 'milestones' => function ($q) use ($viewMilestonePermission) {
             if ($viewMilestonePermission == 'added') {
                 $q->where('added_by', user()->id);
             }
@@ -642,7 +659,8 @@ class ProjectController extends AccountBaseController
 
         $this->projectStatusColor = ProjectStatusSetting::where('status_name', $this->project->status)->first();
         $memberIds = $this->project->members->pluck('user_id')->toArray();
-        $mentionIds = $this->project->mentionNote->pluck('user_id')->toArray();
+        $mentionIds = $this->project->mentionProject->pluck('user_id')->toArray();
+
         abort_403(!(
             $this->viewPermission == 'all'
             || $this->project->public
@@ -651,7 +669,7 @@ class ProjectController extends AccountBaseController
             || ($this->viewPermission == 'owned' && in_array(user()->id, $memberIds) && in_array('employee', user_roles()))
             || ($this->viewPermission == 'both' && (user()->id == $this->project->client_id || user()->id == $this->project->added_by))
             || ($this->viewPermission == 'both' && (in_array(user()->id, $memberIds) || user()->id == $this->project->added_by) && in_array('employee', user_roles()))
-           || ((!is_null(($this->project->mentionNote))) && ($mentionIds) != user()->id)
+           || (($this->viewPermission == 'none') || (!is_null(($this->project->mentionProject))) && in_array(user()->id, $mentionIds))
         ));
 
         $this->pageTitle = ucfirst($this->project->project_name);

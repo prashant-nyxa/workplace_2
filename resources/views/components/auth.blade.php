@@ -31,15 +31,6 @@
 
     </style>
     @include('sections.theme_css')
-    @if ($globalSetting->login_background_url)
-        <style>
-            .login_section {
-                background: url("{{ $globalSetting->login_background_url }}") center center/cover no-repeat !important;
-            }
-
-        </style>
-    @endif
-
     @if(file_exists(public_path().'/css/login-custom.css'))
         <link href="{{ asset('css/login-custom.css') }}" rel="stylesheet">
     @endif
@@ -64,7 +55,7 @@
 </header>
 
 
-<section class="bg-grey py-5 login_section">
+<section class="bg-grey py-5 login_section"  @if ($globalSetting->login_background_url) style="background: url('{{ $globalSetting->login_background_url }}') center center/cover no-repeat;" @endif>
     <div class="container">
         <div class="row">
             <div class="col-md-12 text-center">

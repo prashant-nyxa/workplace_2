@@ -121,7 +121,7 @@
 <script>
     $(body).on('click', '#save-right-to-access-data', function() {
 
-        var url = "{{ route('profile.update', [auth()->user()->id]) }}";
+        var url = "{{ route('profile.update', [ser()->id]) }}";
 
         $.easyAjax({
             url: url,

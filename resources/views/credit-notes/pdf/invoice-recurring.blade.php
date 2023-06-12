@@ -3,6 +3,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>@lang('app.invoice')</title>
+    @includeIf('invoices.pdf.invoice_pdf_css')
     <style>
         .clearfix:after {
             content: "";
@@ -346,13 +347,7 @@
                 <td>
                     <div id="company">
                         <div class="logo">
-                            @if ($invoiceSetting->logo)
-                                <img src="{{ asset_url('app-logo/' . $invoiceSetting->logo) }}" alt="home"
-                                    class="dark-logo" />
-                            @else
-                                <img src="{{ asset_url('app-logo/' . company()->logo) }}" alt="home"
-                                    class="dark-logo" />
-                            @endif
+                            <img src="{{ $invoiceSetting->logo_url }}" alt="home" class="dark-logo" />
                         </div>
                         <small>@lang('modules.invoices.generatedBy'):</small>
                         <h3 class="name">{{ mb_ucwords(company()->company_name) }}</h3>

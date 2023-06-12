@@ -234,7 +234,7 @@ class ExpenseController extends AccountBaseController
         else {
             $this->projects = Project::get();
         }
-
+        
         $this->companyCurrency = Currency::where('id', company()->currency_id)->first();
 
         $expense = new Expense();

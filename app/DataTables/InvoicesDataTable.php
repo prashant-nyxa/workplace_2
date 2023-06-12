@@ -91,7 +91,7 @@ class InvoicesDataTable extends BaseDataTable
                             </a>';
             }
 
-            $edit = '<a class="dropdown-item openRightModal" href="' . route('invoices.edit', $row->id) . '" >
+            $edit = '<a class="dropdown-item" href="' . route('invoices.edit', $row->id) . '" >
                         <i class="fa fa-edit mr-2"></i>
                         ' . trans('app.edit') . '
                     </a>';

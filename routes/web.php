@@ -48,7 +48,6 @@ use App\Http\Controllers\DiscussionController;
 use App\Http\Controllers\LeadReportController;
 use App\Http\Controllers\StickyNoteController;
 use App\Http\Controllers\TaskReportController;
-use App\Http\Controllers\TaxSettingController;
 use App\Http\Controllers\TicketFileController;
 use App\Http\Controllers\BankAccountController;
 use App\Http\Controllers\DesignationController;
@@ -141,6 +140,7 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
     Route::get('clients/gdpr-consent', [ClientController::class, 'consent'])->name('clients.gdpr_consent');
     Route::post('clients/save-client-consent/{lead}', [ClientController::class, 'saveClientConsent'])->name('clients.save_client_consent');
     Route::post('clients/ajax-details/{id}', [ClientController::class, 'ajaxDetails'])->name('clients.ajax_details');
+    Route::get('clients/client-details/{id}', [ClientController::class, 'clientDetails'])->name('clients.client_details');
     Route::post('clients/project-list/{id}', [ClientController::class, 'projectList'])->name('clients.project_list');
     Route::post('clients/apply-quick-action', [ClientController::class, 'applyQuickAction'])->name('clients.apply_quick_action');
     Route::get('clients/import', [ClientController::class, 'importClient'])->name('clients.import');
@@ -288,6 +288,7 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
     /* PRODUCTS */
     Route::post('products/apply-quick-action', [ProductController::class, 'applyQuickAction'])->name('products.apply_quick_action');
     Route::post('products/remove-cart-item/{id}', [ProductController::class, 'removeCartItem'])->name('products.remove_cart_item');
+    Route::get('products/options', [ProductController::class, 'allProductOption'])->name('products.options');
 
 
     Route::post('products/add-cart-item', [ProductController::class, 'addCartItem'])->name('products.add_cart_item');
@@ -309,8 +310,6 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
     Route::get('invoice-files/download/{id}', [InvoiceFilesController::class, 'download'])->name('invoice-files.download');
     Route::resource('invoice-files', InvoiceFilesController::class);
 
-    // Tax Settings
-    Route::resource('taxes', TaxSettingController::class);
 
     /* Payments */
     Route::get('orders/offline-payment-modal', [OrderController::class, 'offlinePaymentModal'])->name('orders.offline_payment_modal');
@@ -498,7 +497,6 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
     Route::get('invoices/stripe-modal', [InvoiceController::class, 'stripeModal'])->name('invoices.stripe_modal');
     Route::post('invoices/save-stripe-detail/', [InvoiceController::class, 'saveStripeDetail'])->name('invoices.save_stripe_detail');
     Route::get('invoices/delete-image', [InvoiceController::class, 'deleteInvoiceItemImage'])->name('invoices.delete_image');
-    Route::get('invoices/show-image', [InvoiceController::class, 'showImage'])->name('invoices.show_image');
     Route::post('invoices/store-offline-payment', [InvoiceController::class, 'storeOfflinePayment'])->name('invoices.store_offline_payment');
     Route::post('invoices/store_file', [InvoiceController::class, 'storeFile'])->name('invoices.store_file');
     Route::get('invoices/file-upload', [InvoiceController::class, 'fileUpload'])->name('invoices.file_upload');
@@ -629,6 +627,7 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
     Route::post('contracts/sign/{id}', [ContractController::class, 'sign'])->name('contracts.sign');
     Route::post('companySign/sign/{id}', [ContractController::class, 'companySign'])->name('companySign.sign');
     Route::get('companySignStore/sign/{id}', [ContractController::class, 'companiesSign'])->name('companySignStore.sign');
+    Route::post('contracts/project-detail/{id}', [ContractController::class, 'projectDetail'])->name('contracts.project_detail');
 
     Route::group(['prefix' => 'contracts'], function () {
         Route::resource('contractDiscussions', ContractDiscussionController::class);

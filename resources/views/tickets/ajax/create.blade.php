@@ -39,6 +39,7 @@
                             @elseif(!in_array('clients', user_modules()))
                                 <input type="hidden" name="requester_type" id="requester_type" value="employee">
                             @endif
+                            <input type = "hidden" name = "mention_user_ids" id = "mentionUserId" class ="mention_user_ids">
 
                             <div class="col-md-4  @if (isset($employee) || !in_array('clients', user_modules())) d-none @endif " id="client-requester">
                                 @if (isset($client) && !is_null($client))
@@ -182,7 +183,6 @@
 
                 <div class="row p-20 d-none" id="other-details">
 
-
                     <div class="col-md-6 col-lg-4">
                         <x-forms.select fieldId="priority" :fieldLabel="__('modules.tasks.priority')"
                                         fieldName="priority">
@@ -284,6 +284,9 @@
                 type: "GET",
                 success: function(response)
                 {
+                    var userValues = (response.groupData);
+                    destory_editor('#description');
+                    quillMention(userValues, '#description');
                     var options = [];
                     var rData = [];
                     if($.isArray(response.data))
@@ -293,6 +296,7 @@
                             var selectData = '';
                             options.push(value);
                         });
+
                         $('#ticket_agent_id').html('<option value="">--</option>' + options);
                     }
                     else
@@ -309,7 +313,6 @@
             getAgents(id)
         })
 
-
         //Dropzone class
         var ticketDropzone = new Dropzone("div#ticket-file-upload-dropzone", {
             dictDefaultMessage: "{{ __('app.dragDrop') }}",
@@ -319,11 +322,11 @@
             },
             paramName: "file",
             maxFilesize: DROPZONE_MAX_FILESIZE,
-            maxFiles: 10,
+            maxFiles: DROPZONE_MAX_FILES,
             autoProcessQueue: false,
             uploadMultiple: true,
             addRemoveLinks: true,
-            parallelUploads: 10,
+            parallelUploads: DROPZONE_MAX_FILES,
             acceptedFiles: DROPZONE_FILE_ALLOW,
             init: function () {
                 ticketDropzone = this;
@@ -337,16 +340,37 @@
         ticketDropzone.on('uploadprogress', function () {
             $.easyBlockUI();
         });
-        ticketDropzone.on('completemultiple', function () {
+        ticketDropzone.on('queuecomplete', function () {
             var msgs = "@lang('messages.addDiscussion')";
             window.location.href = "{{ route('tickets.index') }}";
+        });
+        ticketDropzone.on('removedfile', function () {
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).removeClass("has-error");
+            $(label).removeClass("is-invalid");
+        });
+        ticketDropzone.on('error', function (file, message) {
+            ticketDropzone.removeFile(file);
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).find(".help-block").remove();
+            var helpBlockContainer = $(grp);
+
+            if (helpBlockContainer.length == 0) {
+                helpBlockContainer = $(grp);
+            }
+
+            helpBlockContainer.append('<div class="help-block invalid-feedback">' + message + '</div>');
+            $(grp).addClass("has-error");
+            $(label).addClass("is-invalid");
+
         });
 
         var input = document.querySelector('input[name=tags]'),
             // init Tagify script on the above inputs
             tagify = new Tagify(input);
 
-        quillImageLoad('#description');
 
         $("input[name=requester_type]").click(function () {
             $('#client-requester, #employee-requester').toggleClass('d-none');
@@ -376,6 +400,10 @@
         $('#save-ticket-form').click(function () {
             var note = document.getElementById('description').children[0].innerHTML;
             document.getElementById('description-text').value = note;
+            var mention_user_id = $('#description span[data-id]').map(function(){
+                            return $(this).attr('data-id')
+                        }).get();
+            $('#mentionUserId').val(mention_user_id.join(','));
 
             const url = "{{ route('tickets.store') }}";
 

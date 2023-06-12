@@ -145,6 +145,12 @@
 <!-- Global Required Javascript -->
 <script src="{{ asset('js/main.js') }}"></script>
 <script>
+    // Translation of default values for the select picker box.
+    $.fn.selectpicker.Constructor.DEFAULTS.noneSelectedText = "@lang('placeholders.noneSelectedText')";
+    $.fn.selectpicker.Constructor.DEFAULTS.noneResultsText = "@lang('placeholders.noneResultsText')";
+    $.fn.selectpicker.Constructor.DEFAULTS.selectAllText = "@lang('placeholders.selectAllText')";
+    $.fn.selectpicker.Constructor.DEFAULTS.deselectAllText = "@lang('placeholders.deselectAllText')";
+
     const MODAL_DEFAULT = '#myModalDefault';
     const MODAL_LG = '#myModal';
     const MODAL_XL = '#myModalXl';
@@ -201,6 +207,17 @@
 
     const DROPZONE_FILE_ALLOW = "{{ global_setting()->allowed_file_types }}";
     const DROPZONE_MAX_FILESIZE = "{{ global_setting()->allowed_file_size }}";
+    const DROPZONE_MAX_FILES = "{{ global_setting()->allow_max_no_of_files }}";
+
+    Dropzone.prototype.defaultOptions.dictFallbackMessage = "{{ __('modules.projectTemplate.dropFallbackMessage') }}";
+    Dropzone.prototype.defaultOptions.dictFallbackText = "{{ __('modules.projectTemplate.dropFallbackText') }}";
+    Dropzone.prototype.defaultOptions.dictFileTooBig = "{{ __('modules.projectTemplate.dropFileTooBig') }}";
+    Dropzone.prototype.defaultOptions.dictInvalidFileType = "{{ __('modules.projectTemplate.dropInvalidFileType') }}";
+    Dropzone.prototype.defaultOptions.dictResponseError = "{{ __('modules.projectTemplate.dropResponseError') }}";
+    Dropzone.prototype.defaultOptions.dictCancelUpload = "{{ __('modules.projectTemplate.dropCancelUpload') }}";
+    Dropzone.prototype.defaultOptions.dictCancelUploadConfirmation = "{{ __('modules.projectTemplate.dropCancelUploadConfirmation') }}";
+    Dropzone.prototype.defaultOptions.dictRemoveFile = "{{ __('modules.projectTemplate.dropRemoveFile') }}";
+    Dropzone.prototype.defaultOptions.dictMaxFilesExceeded = "{{ __('modules.projectTemplate.dropMaxFilesExceeded') }}";
     Dropzone.prototype.defaultOptions.dictDefaultMessage = "{{ __('modules.projectTemplate.dropFile') }}";
     Dropzone.prototype.defaultOptions.timeout = 0;
 
@@ -269,7 +286,7 @@
 
     $('body').on('click', '.img-lightbox', function () {
         const imageUrl = $(this).data('image-url');
-        const url = "{{ route('invoices.show_image').'?image_url=' }}" + encodeURIComponent(imageUrl);
+        const url = "{{ route('front.public.show_image').'?image_url=' }}" + encodeURIComponent(imageUrl);
         $(MODAL_XL + ' ' + MODAL_HEADING).html('...');
         $.ajaxModal(MODAL_XL, url);
     });
@@ -361,12 +378,23 @@
         const mentionItemTemplate = '<div class="mention-item"> <img src="{image}" class="align-self-start mr-3 taskEmployeeImg rounded">{name}</div>';
 
         const customRenderItem = function(item, searchTerm) {
-            console.log(item);
             const html = mentionItemTemplate.replace('{image}', item.image).replace('{name}', item.value);
             return html;
         }
+        let placeholder;
+        if (ID === '#submitTexts') {
+            placeholder = "@lang('placeholders.message')";
+        } else {
+            placeholder = '';
+        }
+
         var quillEditor = new Quill(ID, {
+            placeholder: placeholder,
             modules: {
+                magicUrl: {
+                    urlRegularExpression: /(https?:\/\/[\S]+)|(www.[\S]+)|(tel:[\S]+)/g,
+                    globalRegularExpression: /(https?:\/\/|www\.|tel:)[\S]+/g,
+                },
                 mention: {
                     allowedChars: /^[A-Za-z\sÅÄÖåäö]*$/,
                     mentionDenotationChars: ["@", "#"],
@@ -379,7 +407,6 @@
                     }
 
                     if (searchTerm.length === 0) {
-
                         renderList(values, searchTerm);
 
                     } else {

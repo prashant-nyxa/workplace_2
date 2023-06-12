@@ -27,16 +27,16 @@ class DiscussionReplyController extends AccountBaseController
 
         $project = Project::findOrFail($reply->discussion->project_id);
         $userData = [];
-        $users_data = $project->projectMembers;
+        $usersData = $project->projectMembers;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
 
             $url = route('employees.show', [$user->id]);
 
             $userData[] = ['id' => $user->id, 'value' => $user->name, 'image' => $user->image_url, 'link' => $url];
 
         }
-        
+
         $this->userData = $userData;
 
         $this->discussion = Discussion::with('category', 'replies', 'replies.user', 'replies.files')->findOrFail($reply->discussion_id);

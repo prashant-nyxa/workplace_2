@@ -110,12 +110,12 @@ class InvoiceSettingController extends AccountBaseController
 
         if ($request->hasFile('logo')) {
             Files::deleteFile($setting->logo, 'app-logo');
-            $setting->logo = Files::upload($request->logo, 'app-logo');
+            $setting->logo = Files::uploadLocalOrS3($request->logo, 'app-logo');
         }
 
         if ($request->hasFile('authorised_signatory_signature')) {
             Files::deleteFile($setting->authorised_signatory_signature, 'app-logo');
-            $setting->authorised_signatory_signature = Files::upload($request->authorised_signatory_signature, 'app-logo');
+            $setting->authorised_signatory_signature = Files::uploadLocalOrS3($request->authorised_signatory_signature, 'app-logo');
         }
 
         $setting->save();

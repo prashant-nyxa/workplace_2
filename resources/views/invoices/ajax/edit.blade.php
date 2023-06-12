@@ -255,9 +255,7 @@
             <div class="col-md-3">
                 <div class="form-group c-inv-select mb-4">
                 <x-forms.input-group>
-                    <select class="form-control select-picker" data-live-search="true" data-size="8"
-                            id="add-products">
-                        <option value="">{{ __('app.select') . ' ' . __('app.product') }}</option>
+                    <select class="form-control select-picker" data-live-search="true" data-size="8" id="add-products" title="{{ __('app.menu.selectProduct') }}">
                         @foreach ($products as $item)
                             <option data-content="{{ $item->name }}" value="{{ $item->id }}">
                                 {{ $item->name }}</option>
@@ -270,7 +268,7 @@
                     </x-slot>
                     @if ($addProductPermission == 'all' || $addProductPermission == 'added')
                         <x-slot name="append">
-                            <a href="{{ route('products.create') }}" data-redirect-url="{{ url()->full() }}"
+                            <a href="{{ route('products.create') }}" data-redirect-url="no"
                                 class="btn btn-outline-secondary border-grey openRightModal"
                                 data-toggle="tooltip" data-original-title="{{ __('app.add').' '.__('modules.dashboard.newproduct') }}">@lang('app.add')</a>
                         </x-slot>
@@ -680,11 +678,11 @@
             },
             paramName: "file",
             maxFilesize: DROPZONE_MAX_FILESIZE,
-            maxFiles: 10,
+            maxFiles: DROPZONE_MAX_FILES,
             autoProcessQueue: false,
             uploadMultiple: true,
             addRemoveLinks: true,
-            parallelUploads: 10,
+            parallelUploads: DROPZONE_MAX_FILES,
             acceptedFiles: DROPZONE_FILE_ALLOW,
             init: function() {
                 invoiceDropzone = this;
@@ -698,9 +696,31 @@
         invoiceDropzone.on('uploadprogress', function() {
             $.easyBlockUI();
         });
-        invoiceDropzone.on('completemultiple', function() {
+        invoiceDropzone.on('queuecomplete', function() {
             var msgs = "@lang('messages.recordSaved')";
             window.location.href = "{{ route('invoices.index') }}"
+        });
+        invoiceDropzone.on('removedfile', function () {
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).removeClass("has-error");
+            $(label).removeClass("is-invalid");
+        });
+        invoiceDropzone.on('error', function (file, message) {
+            invoiceDropzone.removeFile(file);
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).find(".help-block").remove();
+            var helpBlockContainer = $(grp);
+
+            if (helpBlockContainer.length == 0) {
+                helpBlockContainer = $(grp);
+            }
+
+            helpBlockContainer.append('<div class="help-block invalid-feedback">' + message + '</div>');
+            $(grp).addClass("has-error");
+            $(label).addClass("is-invalid");
+
         });
 
         var file = $('#sortable .dropify').dropify({
@@ -816,8 +836,8 @@
 
                         if (response.data.clientDetails.shipping_address === null) {
                             var addShippingLink =
-                                `<a href="javascript:;" class="text-capitalize" id="show-shipping-field"><i class="f-12 mr-2 fa fa-plus"></i>@lang("
-                            app.addShippingAddress ")</a>`;
+                                `<a href="javascript:;" class="text-capitalize" id="show-shipping-field"><i class="f-12 mr-2 fa fa-plus"></i>
+                                    @lang("app.addShippingAddress")</a>`;
                             $('#client_shipping_address').html(addShippingLink);
                         } else {
                             $('#client_shipping_address').html(nl2br(response.data

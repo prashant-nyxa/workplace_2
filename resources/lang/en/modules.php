@@ -214,7 +214,7 @@ return array (
         'unpaid' => 'Unpaid',
         'partial' => 'Partial',
         'uploadInvoice' => 'Upload Invoice',
-        'addTtax' => 'Add Tax',
+        'addTax' => 'Add Tax',
     ),
     'contacts' => array (
         'addContact' => 'Add Contact',
@@ -290,6 +290,11 @@ return array (
         'expiryDate' => 'Expiry Date',
         'scanCopy' => 'Scan Copy',
         'visaDetails' => 'Visa Details',
+        'full_time' => 'Full Time',
+        'part_time' => 'Part Time',
+        'on_contract' => 'On Contract',
+        'internship' => 'Internship',
+        'trainee' => 'Trainee',
     ),
     'projects' => array (
         'addNewProject' => 'Add New Project',
@@ -551,7 +556,8 @@ return array (
         'taxableValue' => 'Taxable Value',
         'editTax' => 'Edit Tax',
         'paymentDescription' => 'Payment Description',
-        'sameIp' => 'It\'s the same IP which you have.'
+        'sameIp' => 'It\'s the same IP which you have.',
+        'startDate' => 'Start Date',
     ),
     'issues' => array (
         'pending' => 'Pending',
@@ -697,6 +703,7 @@ return array (
         'fileUploadSetting' => 'File Upload Settings',
         'allowedFileType' => 'Allowed file types for upload',
         'allowedFileSize' => 'Max File size for upload',
+        'maxNumberOfFiles' => 'Max number of files for upload',
         'commaSeparatedValues' => 'Add comma (,) separated values.',
         'generateCredentials' => 'Generate Credentials.',
         'autocompleteSearch' => 'Autocomplete Search',
@@ -1348,6 +1355,7 @@ return array (
         'countLeavesFromStartOfYear' => 'Count leaves from the start of the year',
         'leaveSettingNote' => 'Note: Approve means direct approval, Pre-Approval means another approval by admin/hr is required.',
         'preApprove' => 'Pre-Approve',
+        'preApproved' => 'Pre-Approved',
         'approve' => 'Approve',
         'canNotApprove' => 'Not Approve',
         'reportingManager' => 'Reporting Manager can',
@@ -1379,7 +1387,7 @@ return array (
         'applicability' => 'Applicability',
         'maritalStatus' => 'Marital Status',
         'married' => 'Married',
-        'unmarried' => 'Unmarried',
+        'unmarried' => 'Single',
         'carryForward' => 'Carry Forward',
         'lapse' => 'Lapse',
         'editLeaveType' => 'Edit Leave Type',
@@ -1559,7 +1567,20 @@ return array (
         'activityTimeline' => 'Activity Timeline',
         'addMemberTitle' => 'Add Template Members',
         'uploadFile' => 'Upload File',
+
         'dropFile' => 'Drop files here OR click to upload',
+        'dropFallbackMessage' => 'Your browser does not support drag\'n\'drop file uploads.',
+        'dropFallbackText' => 'Please use the fallback form below to upload your files like in the olden days.',
+        'dropFileTooBig' => 'File is too big ({{filesize}} MiB). Max filesize: {{maxFilesize}} MiB.',
+        'dropInvalidFileType' => 'You can\'t upload files of this type.',
+        'dropResponseError' => 'Server responded with {{statusCode}} code.',
+        'dropCancelUpload' => 'Cancel upload',
+        'dropCancelUploadConfirmation' => 'Are you sure you want to cancel this upload?',
+        'dropRemoveFile' => 'Remove file',
+        'dropMaxFilesExceeded' => 'You can not upload more then {{maxFiles}} files.',
+
+
+
         'updateSuccess' => ' project details updated.',
         'calculateTasksProgress' => 'Calculate progress through tasks',
         'viewGanttChart' => 'Gantt Chart',

@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use Symfony\Component\Mailer\Exception\TransportException;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
+
 /**
  * App\Models\SmtpSetting
  *
@@ -55,12 +58,12 @@ class SmtpSetting extends BaseModel
         }
 
         try {
-            $transport = new \Swift_SmtpTransport($this->mail_host, $this->mail_port, $this->mail_encryption);
+
+            $transport = new EsmtpTransport($this->mail_host, $this->mail_port, false);
             $transport->setUsername($this->mail_username);
             $transport->setPassword($this->mail_password);
+            $transport->start();
 
-            $mailer = new \Swift_Mailer($transport);
-            $mailer->getTransport()->start();
 
             if ($this->verified == 0) {
                 $this->verified = 1;
@@ -71,7 +74,7 @@ class SmtpSetting extends BaseModel
                 'success' => true,
                 'message' => __('messages.smtpSuccess')
             ];
-        } catch (\Swift_TransportException | \Exception $e) {
+        } catch (TransportException | \Exception $e) {
             $this->verified = 0;
             $this->save();
 

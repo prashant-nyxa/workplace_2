@@ -101,7 +101,7 @@ class ClientDetails extends BaseModel
 
     public function getImageUrlAttribute()
     {
-        return ($this->company_logo) ? asset_url('client-logo/' . $this->company_logo) : $this->company->logo_url;
+        return ($this->company_logo) ? asset_url_local_s3('client-logo/' . $this->company_logo) : $this->company->logo_url;
     }
 
 }

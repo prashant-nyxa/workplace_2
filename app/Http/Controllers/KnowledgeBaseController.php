@@ -34,16 +34,23 @@ class KnowledgeBaseController extends AccountBaseController
         abort_403(!in_array($viewPermission, ['all', 'added']));
 
         $this->categories = KnowledgeBaseCategory::with('knowledgebase')->get();
+        $this->knowledgebases = KnowledgeBase::with('knowledgebasecategory');
+
+        if (!in_array('admin', user_roles()))
+        {
+            $this->knowledgebases = $this->knowledgebases->where('to', in_array('client', user_roles()) ? 'client' : 'employee');
+        }
 
         if (request()->id != '') {
             $category = KnowledgeBaseCategory::findOrFail(request('id'));
             $this->activeMenu = strtolower(str_replace(' ', '_', $category->name));
-            $this->knowledgebases = KnowledgeBase::with('knowledgebasecategory')->where('category_id', request('id'))->get();
+            $this->knowledgebases = $this->knowledgebases->where('category_id', request('id'));
 
         } else {
             $this->activeMenu = 'all_category';
-            $this->knowledgebases = KnowledgeBase::with('knowledgebasecategory')->get();
         }
+
+        $this->knowledgebases = $this->knowledgebases->get();
 
         return view('knowledge-base.index', $this->data);
 
@@ -107,7 +114,7 @@ class KnowledgeBaseController extends AccountBaseController
         abort_403(!in_array($this->viewPermission, ['all', 'added']));
 
         $this->knowledge = KnowledgeBase::findOrFail($id);
-        
+
         if (request()->ajax()) {
             $this->pageTitle = __('modules.knowledgeBase.knowledgebase');
             $html = view('knowledge-base.ajax.show', $this->data)->render();

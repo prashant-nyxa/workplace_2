@@ -78,8 +78,7 @@ $addProductPermission = user()->permission('add_product');
             <div class="col-md-3">
                 <div class="form-group c-inv-select mb-4">
                 <x-forms.input-group>
-                    <select class="form-control select-picker" data-live-search="true" data-size="8" id="add-products">
-                        <option value="">{{ __('app.menu.selectProduct') }}</option>
+                    <select class="form-control select-picker" data-live-search="true" data-size="8" id="add-products" title="{{ __('app.menu.selectProduct') }}">
                         @foreach ($products as $item)
                             <option data-content="{{ $item->name }}" value="{{ $item->id }}">
                                 {{ $item->name }}</option>
@@ -92,7 +91,7 @@ $addProductPermission = user()->permission('add_product');
                     </x-slot>
                     @if ($addProductPermission == 'all' || $addProductPermission == 'added')
                         <x-slot name="append">
-                            <a href="{{ route('products.create') }}" data-redirect-url="{{ url()->full() }}"
+                            <a href="{{ route('products.create') }}" data-redirect-url="no"
                                 class="btn btn-outline-secondary border-grey openRightModal"
                                 data-toggle="tooltip" data-original-title="{{ __('modules.dashboard.addNewproduct') }}">@lang('app.add')</a>
                         </x-slot>
@@ -514,7 +513,7 @@ $addProductPermission = user()->permission('add_product');
 
         const hsn_status = {{ $invoiceSetting->hsn_sac_code_show }};
         const defaultClient = "{{ request('default_client') }}";
-        quillImageLoad('#description');
+        quillMention(null, '#description');
 
         const resetAddProductButton = () => {
             $("#add-products").val('').selectpicker("refresh");

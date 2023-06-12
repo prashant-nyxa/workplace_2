@@ -324,7 +324,7 @@
                         <td height="30" colspan="2"></td>
                     </tr>
                     <tr>
-                        <td>
+                        <td style="vertical-align: text-top">
                             <table>
                                 <tr>@lang('app.note')</tr>
                                 <tr>

@@ -73,40 +73,39 @@ class TaskObserver
     public function created(Task $task)
     {
         if (!isRunningInConsoleOrSeeding()) {
-            $mention_ids = [];
-            $mention_description_members = null;
-            $unmention_ids = null;
-            $unmention_description_member = null;
+            $mentionIds = [];
+            $mentionDescriptionMembers = null;
+            $unmentionIds = null;
+            $unmentionDescriptionMember = null;
 
             if (request()->mention_user_ids != null || request()->mention_user_ids != '' || request()->has('mention_user_ids')) {
 
                 $task->mentionUser()->sync(request()->mention_user_ids);
-                $mention_ids = explode(',', request()->mention_user_ids);
-                $mention_description_members = User::whereIn('id', $mention_ids)->get();
+                $mentionIds = explode(',', request()->mention_user_ids);
+                $mentionDescriptionMembers = User::whereIn('id', $mentionIds)->get();
 
             }
 
             if (request()->user_id != null || request()->user_id != '' || request()->has('user_id')) {
 
-                $unmention_ids = array_diff(request()->user_id, $mention_ids);
-                $unmention_description_member = User::whereIn('id', $unmention_ids)->get();
-
+                $unmentionIds = array_diff(request()->user_id, $mentionIds);
+                $unmentionDescriptionMember = User::whereIn('id', $unmentionIds)->get();
             }
 
             if (request()->has('project_id') && request()->project_id != 'all' && request()->project_id != '') {
-                if ((request()->mention_user_id) != null || request()->mention_user_id != '' || $mention_ids != null && $mention_ids != '') {
+                if ((request()->mention_user_id) != null || request()->mention_user_id != '' || $mentionIds != null && $mentionIds != '') {
 
-                        event(new TaskEvent($task, $mention_description_members, 'TaskMention'));
+                        event(new TaskEvent($task, $mentionDescriptionMembers, 'TaskMention'));
 
                     if (request()->user_id != null || request()->user_id != '' || request()->has('user_id')) {
 
+                        if ($unmentionIds != null && $unmentionIds != '') {
 
-                        if ($unmention_ids != null && $unmention_ids != '') {
-
-                            event(new TaskEvent($task, $unmention_description_member, 'NewTask'));
+                            event(new TaskEvent($task, $unmentionDescriptionMember, 'NewTask'));
 
                         }
                     }
+
                 } else {
 
                     if ($task->project->client_id != null && $task->project->allow_client_notification == 'enable' && $task->project->client->status != 'deactive') {
@@ -114,19 +113,20 @@ class TaskObserver
                     }
 
                 }
+
             } else {
 
                 if ((request()->mention_user_id) != null || request()->mention_user_id != '') {
 
-                    event(new TaskEvent($task, $mention_description_members, 'TaskMention'));
+                    event(new TaskEvent($task, $mentionDescriptionMembers, 'TaskMention'));
 
                 }
 
                 if (request()->user_id != null || request()->user_id != '' || (isset(request()->user_id))) {
 
-                    if ($unmention_ids != null && $unmention_ids != '') {
+                    if ($unmentionIds != null && $unmentionIds != '') {
 
-                        event(new TaskEvent($task, $unmention_description_member, 'NewTask'));
+                        event(new TaskEvent($task, $unmentionDescriptionMember, 'NewTask'));
 
                     }
                 }
@@ -139,6 +139,7 @@ class TaskObserver
             }
 
             if ($task->project_id) {
+
                 // Calculate project progress if enabled
                 $log->logProjectActivity($task->project_id, 'messages.newTaskAddedToTheProject');
                 $this->calculateProjectProgress($task->project_id);
@@ -160,17 +161,17 @@ class TaskObserver
     public function updating(Task $task)
     {
 
-        $mentioned_user = MentionUser::where('task_id', $task->id)->pluck('user_id');
-        $request_mention_ids = explode(',', request()->mention_user_ids);
+        $mentionedUser = MentionUser::where('task_id', $task->id)->pluck('user_id');
+        $requestMentionIds = explode(',', request()->mention_user_ids);
         $newMention = [];
         $task->mentionUser()->sync(request()->mention_user_ids);
 
-        if ($request_mention_ids != null) {
-            foreach ($request_mention_ids as  $value) {
+        if ($requestMentionIds != null) {
+            foreach ($requestMentionIds as  $value) {
 
-                if (($mentioned_user) != null) {
+                if (($mentionedUser) != null) {
 
-                    if (!in_array($value, json_decode($mentioned_user))) {
+                    if (!in_array($value, json_decode($mentionedUser))) {
 
                         $newMention[] = $value;
                     }
@@ -180,11 +181,11 @@ class TaskObserver
                 }
             }
 
-            $new_mention_members = User::whereIn('id', $newMention)->get();
+            $newMentionMembers = User::whereIn('id', $newMention)->get();
 
             if (!empty($newMention)) {
 
-                event(new TaskEvent($task, $new_mention_members, 'TaskMention'));
+                event(new TaskEvent($task, $newMentionMembers, 'TaskMention'));
 
             }
         }
@@ -290,6 +291,7 @@ class TaskObserver
         }
 
         if ($task->project_id) {
+
             if (($movingTaskId != '' && $task->id == $movingTaskId) || $movingTaskId == '') {
                 // Calculate project progress if enabled
                 $this->calculateProjectProgress($task->project_id);

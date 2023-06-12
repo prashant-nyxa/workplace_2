@@ -401,7 +401,7 @@
                                     <td height="30" colspan="2"></td>
                                 </tr>
                                 <tr>
-                                    <td>
+                                    <td style="vertical-align: text-top">
                                         <table>
                                             <tr>@lang('app.note')</tr>
                                             <tr>
@@ -633,7 +633,7 @@
 
         $('body').on('click', '.img-lightbox', function () {
             var imageUrl = $(this).data('image-url');
-            const url = "{{ route('invoices.public.show_image').'?image_url=' }}"+imageUrl;
+            const url = "{{ route('front.public.show_image').'?image_url=' }}"+imageUrl;
             $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
             $.ajaxModal(MODAL_LG, url);
         });

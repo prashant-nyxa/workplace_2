@@ -120,7 +120,7 @@ $deleteContractDiscussionPermission = user()->permission('delete_contract_discus
 
     $(document).ready(function() {
         if (add_task_comments == "all" || add_task_comments == "added") {
-            quillImageLoad('#task-comment');
+              quillMention(null, '#task-comment');
         }
 
         $('#submit-comment').click(function() {

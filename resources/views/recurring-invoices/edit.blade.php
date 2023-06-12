@@ -259,8 +259,7 @@
                     <div class="form-group">
                         <x-forms.input-group>
                             <select class="form-control select-picker" data-live-search="true" data-size="8"
-                                    id="add-products" {{$recurringInvoice}}>
-                                <option value="">{{ __('app.select') . ' ' . __('app.product') }}</option>
+                                    id="add-products" title="{{ __('app.menu.selectProduct') }}" {{$recurringInvoice}}>
                                 @foreach ($products as $item)
                                     <option data-content="{{ $item->title }}" value="{{ $item->id }}">
                                         {{ $item->title }}</option>
@@ -268,7 +267,7 @@
                             </select>
                             @if ($addProductPermission == 'all' || $addProductPermission == 'added')
                                 <x-slot name="append">
-                                    <a href="{{ route('products.create') }}" data-redirect-url="{{ url()->full() }}"
+                                    <a href="{{ route('products.create') }}" data-redirect-url="no"
                                        class="btn btn-outline-secondary border-grey openRightModal">@lang('app.add')</a>
                                 </x-slot>
                             @endif
@@ -797,7 +796,7 @@
             calculateTotal();
         });
 
-        $('#saveInvoiceForm').on('change', '.type, #discount_type', function () {
+        $('#saveInvoiceForm').on('change', '.type, #discount_type, #calculate_tax', function () {
             var quantity = $(this).closest('.item-row').find('.quantity').val();
             var perItemCost = $(this).closest('.item-row').find('.cost_per_item').val();
             var amount = (quantity * perItemCost);

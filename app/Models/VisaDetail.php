@@ -63,7 +63,7 @@ class VisaDetail extends Model
 
     public function getImageUrlAttribute()
     {
-        return asset_url(VisaDetail::FILE_PATH . '/'  . $this->file);
+        return asset_url_local_s3(VisaDetail::FILE_PATH . '/'  . $this->file);
     }
 
     public function country(): HasOne

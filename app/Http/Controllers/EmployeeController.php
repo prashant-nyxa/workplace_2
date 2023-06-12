@@ -55,6 +55,7 @@ use App\Http\Requests\Admin\Employee\ImportRequest;
 use App\Http\Requests\Admin\Employee\UpdateRequest;
 use App\Http\Requests\User\CreateInviteLinkRequest;
 use App\Http\Requests\Admin\Employee\ImportProcessRequest;
+use Symfony\Component\Mailer\Exception\TransportException;
 
 class EmployeeController extends AccountBaseController
 {
@@ -205,7 +206,7 @@ class EmployeeController extends AccountBaseController
 
             if ($request->hasFile('image')) {
                 Files::deleteFile($user->image, 'avatar');
-                $user->image = Files::upload($request->image, 'avatar', 300);
+                $user->image = Files::uploadLocalOrS3($request->image, 'avatar', 300);
             }
 
             if ($request->has('telegram_user_id')) {
@@ -255,10 +256,7 @@ class EmployeeController extends AccountBaseController
             // Commit Transaction
             DB::commit();
 
-
-
-
-        } catch (\Swift_TransportException $e) {
+        } catch (TransportException $e) {
             // Rollback Transaction
             DB::rollback();
 
@@ -449,7 +447,7 @@ class EmployeeController extends AccountBaseController
         if ($request->hasFile('image')) {
 
             Files::deleteFile($user->image, 'avatar');
-            $user->image = Files::upload($request->image, 'avatar', 300);
+            $user->image = Files::uploadLocalOrS3($request->image, 'avatar', 300);
         }
 
         if ($request->has('telegram_user_id')) {
@@ -559,7 +557,7 @@ class EmployeeController extends AccountBaseController
     {
         $this->viewPermission = user()->permission('view_employees');
 
-        $this->employee = User::with(['employeeDetail.designation', 'employeeDetail.department','appreciations', 'appreciations.award', 'appreciations.award.awardIcon', 'employeeDetail.reportingTo', 'country', 'emergencyContacts', 'reportingTeam' => function($query) {
+        $this->employee = User::with(['employeeDetail.designation', 'employeeDetail.department','appreciations', 'appreciations.award', 'appreciations.award.awardIcon', 'employeeDetail.reportingTo', 'country', 'emergencyContacts', 'reportingTeam' => function ($query) {
             $query->join('users', 'users.id', '=', 'employee_details.user_id');
             $query->where('users.status', '=', 'active');
         }, 'reportingTeam.user', 'leaveTypes', 'leaveTypes.leaveType', 'appreciationsGrouped', 'appreciationsGrouped.award', 'appreciationsGrouped.award.awardIcon'])
@@ -572,6 +570,10 @@ class EmployeeController extends AccountBaseController
 
         if (!$this->employee->hasRole('employee')) {
             abort(404);
+        }
+
+        if ($this->employee->status == 'deactive' && !in_array('admin', user_roles())) {
+            abort(403);
         }
 
         abort_403(in_array('client', user_roles()));

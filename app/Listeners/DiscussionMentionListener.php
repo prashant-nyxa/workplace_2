@@ -20,8 +20,8 @@ class DiscussionMentionListener
     public function handle(DiscussionMentionEvent $event)
     {
 
-        $mention_user_id = $event->mentionuser;
-        $mentionUser = User::whereIn('id', ($mention_user_id))->get();
+        $mentionUserId = $event->mentionuser;
+        $mentionUser = User::whereIn('id', ($mentionUserId))->get();
 
         Notification::send($mentionUser, new NewDiscussionMention($event->discussion));
     }

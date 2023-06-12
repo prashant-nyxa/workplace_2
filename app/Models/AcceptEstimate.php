@@ -43,7 +43,7 @@ class AcceptEstimate extends BaseModel
 
     public function getSignatureAttribute()
     {
-        return asset_url('estimate/accept/' . $this->attributes['signature']);
+        return asset_url_local_s3('estimate/accept/' . $this->attributes['signature']);
     }
 
 }

@@ -80,7 +80,7 @@
                     <div id="insertBefore"></div>
                     <div class="clearfix"></div>
                     <a href="javascript:;" id="plusButton" class="text-capitalize"><i class="f-12 mr-2 fa fa-plus"></i>
-                        @lang('modules.attendance.addIpAddress') </a>
+                        @lang('modules.addIpAddress') </a>
                 </div>
 
                 <div class="col-lg-12 mb-1">

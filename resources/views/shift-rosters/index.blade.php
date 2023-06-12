@@ -24,7 +24,7 @@
 
     @if ($manageEmployeeShifts != 'all')
         <style>
-            .change-shift {
+            .change-shift, .change-shift-week {
                 cursor: unset !important;
             }
         </style>

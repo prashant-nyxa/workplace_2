@@ -6,6 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>@lang('app.order') - {{ $order->order_number }}</title>
+    @includeIf('invoices.pdf.invoice_pdf_css')
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="{{ global_setting()->favicon_url }}">
     <meta name="theme-color" content="#ffffff">
@@ -14,7 +15,7 @@
         <style>
             body {
                 margin: 0;
-                font-family: dejavu sans;
+                /*font-family: dejavu sans;*/
                 font-size: 13px;
             }
         </style>
@@ -22,7 +23,7 @@
         <style>
             body {
                 margin: 0;
-                font-family: Verdana, Arial, Helvetica, sans-serif;
+                /*font-family: Verdana, Arial, Helvetica, sans-serif;*/
                 font-size: 13px;
             }
         </style>

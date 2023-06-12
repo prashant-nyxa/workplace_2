@@ -1307,13 +1307,6 @@ class InvoiceController extends AccountBaseController
         return Reply::success(__('messages.recordSaved'));
     }
 
-    public function showImage()
-    {
-        $this->imageUrl = request()->image_url;
-
-        return view('invoices.ajax.show_image', $this->data);
-    }
-
     public function deleteInvoiceItemImage(Request $request)
     {
         $item = InvoiceItemImage::where('invoice_item_id', $request->invoice_item_id)->first();

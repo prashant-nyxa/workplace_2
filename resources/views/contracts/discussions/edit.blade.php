@@ -33,7 +33,8 @@
 
     $(document).ready(function() {
         if (edit_task_comments == "all" || edit_task_comments == "added") {
-            quillImageLoad('#task-edit-comment');
+            quillMention(null, '#task-edit-comment');
+
         }
 
         $('#save-edit-comment').click(function() {

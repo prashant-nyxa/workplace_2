@@ -2,9 +2,19 @@
 $editTimelogPermission = user()->permission('edit_timelogs');
 $addTaskPermission = user()->permission('add_tasks');
 @endphp
+<style>
+    #employee-header{
+        padding-left: 58px !important;
+    }
+    .project-name{
+        width:143px !important;
+    }
+    .employee-user{
+        padding-right: 38px !important;
 
+    }
+    </style>
 @include('sections.datatable_css')
-
 <div class="modal-header">
     <h5 class="modal-title" id="modelHeading">@lang('modules.projects.activeTimers')</h5>
     <button type="button"  class="close" data-dismiss="modal" aria-label="Close"><span
@@ -18,7 +28,7 @@ $addTaskPermission = user()->permission('add_tasks');
                 <x-cards.data>
                     <div class="row">
                         <div class="col-sm-12">
-                            {{ $myActiveTimer->start_time->timezone(company()->timezone)->translatedFormat('M d, Y' . ' - ' . company()->time_format) }}
+                            {{$myActiveTimer->start_time->timezone(company()->timezone)->translatedFormat(company()->date_format . ' ' . company()->time_format) }}
                             <p class="text-primary my-2">
                                 @php
                                     $totalMinutes =  now()->diffInMinutes($myActiveTimer->start_time) - $myActiveTimer->breaks->sum('total_minutes');
@@ -130,12 +140,12 @@ $addTaskPermission = user()->permission('add_tasks');
 
         <div class="my-3 col-lg-8 col-md-7">
             <div class="table-responsive">
-                <x-table class="table-bordered table-hover rounded" id="active-timer-table" headType="thead-light">
+                <x-table class="table-bordered table-hover rounded" id="active-timer-table" width="100%" headType="thead-light">
                     <x-slot name="thead">
                         <th>#</th>
                         <th>@lang('app.task')</th>
-                        <th>@lang('app.employee')</th>
-                        <th class="w-180">@lang('modules.timeLogs.startTime')</th>
+                        <th id="employee-header">@lang('app.employee')</th>
+                        <th class="text-right w-180">@lang('modules.timeLogs.startTime')</th>
                         <th class="text-right w-150">@lang('app.action')</th>
                     </x-slot>
 
@@ -147,18 +157,16 @@ $addTaskPermission = user()->permission('add_tasks');
                                     {{ $item->task->heading }}
                                 </a>
                                 @if ($item->task->project_id)
-                                    <p class="text-lightest mb-0">{{ $item->task->project->project_name }}</p>
+                                    <p class="text-lightest mb-0 project-name">{{ $item->task->project->project_name }}</p>
                                 @endif
                             </td>
-                            <td>
+                            <td class="text-right employee-user" >
                                 <x-employee-image :user="$item->user" />
                             </td>
-                            <td>
+                            <td class="text-right">
                                 {{ $item->start_time->timezone(company()->timezone)->translatedFormat(company()->date_format . ' ' . company()->time_format) }}
                                 <div class="mt-1 f-12">
                                     @if (is_null($item->activeBreak))
-
-
                                         <span class="badge badge-secondary">
                                             <i data-toggle="tooltip" data-original-title="@lang('app.active')"
                                             class="fa fa-hourglass-start"></i>

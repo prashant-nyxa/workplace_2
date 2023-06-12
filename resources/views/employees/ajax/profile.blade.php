@@ -169,7 +169,7 @@ $viewAppreciationPermission = user()->permission('view_appreciation');
 
                             @if ($showFullProfile)
                                 <x-cards.data-row :label="__('app.email')" :value="$employee->email" />
-    
+
                                 <x-cards.data-row :label="__('app.mobile')"
                                 :value="$employee->mobile_with_phonecode" />
 
@@ -198,20 +198,20 @@ $viewAppreciationPermission = user()->permission('view_appreciation');
                                 :value="$employee->employeeDetail->notice_period_end_date ? Carbon\Carbon::parse($employee->employeeDetail->notice_period_end_date)->translatedFormat(company()->date_format) : '--'" />
 
                                 <x-cards.data-row :label="__('modules.employees.maritalStatus')"
-                                :value="($employee->employeeDetail->marital_status) ?? '--'" />
+                                :value="$employee?->employeeDetail?->marital_status ? __('modules.leaves.' . $employee->employeeDetail->marital_status) : '--'" />
 
                                 <x-cards.data-row :label="__('modules.employees.marriageAnniversaryDate')"
                                 :value="$employee->employeeDetail->marriage_anniversary_date ? Carbon\Carbon::parse($employee->employeeDetail->marriage_anniversary_date)->translatedFormat('d F') : '--'" />
 
                                 <x-cards.data-row :label="__('modules.employees.employmentType')"
-                                :value="(str_replace('_', ' ', $employee->employeeDetail->employment_type)) ?? '--'" />
+                                :value="$employee?->employeeDetail?->employment_type ? __('modules.employees.' . $employee?->employeeDetail?->employment_type) : '--'" />
 
                                 @if($employee->employeeDetail->employment_type == 'internship')
                                     <x-cards.data-row :label="__('modules.employees.internshipEndDate')"
                                     :value="$employee->employeeDetail->internship_end_date ? Carbon\Carbon::parse($employee->employeeDetail->internship_end_date)->translatedFormat(company()->date_format) : '--'" />
                                 @endif
 
-                                @if($employee->employeeDetail->employment_type == 'on contract')
+                                @if($employee->employeeDetail->employment_type == 'on_contract')
                                     <x-cards.data-row :label="__('modules.employees.contractEndDate')"
                                     :value="$employee->employeeDetail->contract_end_date ? Carbon\Carbon::parse($employee->employeeDetail->contract_end_date)->translatedFormat(company()->date_format) : '--'" />
                                 @endif
@@ -219,7 +219,7 @@ $viewAppreciationPermission = user()->permission('view_appreciation');
                                 <x-cards.data-row :label="__('modules.employees.joiningDate')"
                                 :value="(!is_null($employee->employeeDetail) && !is_null($employee->employeeDetail->joining_date)) ? $employee->employeeDetail->joining_date->translatedFormat(company()->date_format) : '--'" />
 
-                                
+
                                 {{-- Custom fields data --}}
                                 <x-forms.custom-field-show :fields="$fields" :model="$employee->employeeDetail"></x-forms.custom-field-show>
 

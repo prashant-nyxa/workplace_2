@@ -24,7 +24,7 @@
             <x-forms.select fieldId="locale" :fieldLabel="__('modules.accountSettings.language')"
                             fieldName="locale" search="true">
                 @foreach ($languageSettings as $language)
-                    <option {{ company()->locale == $language->language_code ? 'selected' : '' }}
+                    <option
                             data-content="<span class='flag-icon flag-icon-{{ ($language->flag_code == 'en') ? 'gb' : strtolower($language->flag_code) }} flag-icon-squared'></span> {{ $language->language_name }}"
                             @if ($invoiceSetting->locale == $language->language_code) selected
                             @endif value="{{ $language->language_code }}">

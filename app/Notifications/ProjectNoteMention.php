@@ -130,7 +130,7 @@ class ProjectNoteMention extends BaseNotification
     {
         return OneSignalMessage::create()
             ->subject(__('email.projectNote.mentionSubject'))
-            ->body(ucfirst($this->task->heading) . ' ' . __('email.projectNote.subject'));
+            ->body(ucfirst($this->project->heading) . ' ' . __('email.projectNote.subject'));
     }
 
 }

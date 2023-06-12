@@ -4,7 +4,6 @@ namespace App\Observers;
 
 use App\Events\TaskEvent;
 use App\Models\TaskUser;
-use App\Models\User;
 
 class TaskUserObserver
 {

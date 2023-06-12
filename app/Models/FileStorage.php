@@ -48,7 +48,7 @@ class FileStorage extends BaseModel
 
     public function getFileUrlAttribute()
     {
-        return asset_url($this->path . '/' . $this->filename);
+        return asset_url_local_s3($this->path . '/' . $this->filename);
     }
 
     public function getSizeFormatAttribute(): string

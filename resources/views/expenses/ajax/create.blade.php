@@ -126,6 +126,7 @@ $addExpenseCategoryPermission = user()->permission('manage_expense_category');
                             </x-forms.select>
                         </div>
                     @endif
+                    <input type = "hidden" name = "mention_user_ids" id = "mentionUserId" class ="mention_user_ids">
 
                     <div class="col-md-12">
                         <div class="form-group my-3">
@@ -159,7 +160,7 @@ $addExpenseCategoryPermission = user()->permission('manage_expense_category');
 <script>
     $(document).ready(function() {
 
-        quillImageLoad('#description');
+        quillMention(null, '#description');
 
         $('.custom-date-picker').each(function(ind, el) {
             datepicker(el, {
@@ -176,6 +177,10 @@ $addExpenseCategoryPermission = user()->permission('manage_expense_category');
         $('#save-expense-form').click(function() {
             let note = document.getElementById('description').children[0].innerHTML;
             document.getElementById('description-text').value = note;
+            var mention_user_id = $('#description span[data-id]').map(function(){
+                            return $(this).attr('data-id')
+                        }).get();
+            $('#mentionUserId').val(mention_user_id.join(','));
             const url = "{{ route('expenses.store') }}";
             var data = $('#save-expense-data-form').serialize();
 

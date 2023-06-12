@@ -37,17 +37,11 @@
 
                 @foreach ($categories as $item)
 
-                @foreach($item->knowledgebase as $knowledgebaseuser)
-
-                @if (in_array($knowledgebaseuser->to, user_roles()))
                     <x-setting-menu-item
                         :id="'category-'.$item->id"
                         :active="$activeMenu" :menu="strtolower(str_replace(' ', '_', $item->name))"
                         :href="route('knowledgebase.index') . '?id=' . $item->id" :text="$item->name">
                     </x-setting-menu-item>
-                @endif
-
-                @endforeach
 
                 @endforeach
 
@@ -119,35 +113,35 @@
                         </x-slot>
 
                         @forelse ($knowledgebases as $key => $item)
-                        @if (in_array('admin', user_roles()) || in_array($item->to, user_roles()))
-                            <tr>
-                                <td>{{ $key + 1 }}</td>
-                                <td>
-                                    <a href="{{ route('knowledgebase.show', $item->id) }}"
-                                       class="openRightModal text-darkest-grey d-block">{{ $item->heading }}</a>
-                                </td>
-                                <td>{{ ucfirst($item->knowledgebasecategory->name) }}</td>
-                                <td>{{ ucfirst($item->to) }}</td>
-                                <td class="text-right">
-                                    @if ($editKnowledgebasePermission == 'all' || ($editKnowledgebasePermission == 'added' && $item->added_by == user()->id))
-                                        <div class="task_view">
-                                            <a href="{{ route('knowledgebase.edit', $item->id) }}"
-                                               class="task_view_more d-flex align-items-center justify-content-center openRightModal">
-                                                <i class="fa fa-edit icons mr-2"></i> @lang('app.edit')
-                                            </a>
-                                        </div>
-                                    @endif
-                                    @if ($deleteKnowledgebasePermission == 'all' || ($deleteKnowledgebasePermission == 'added' && $item->added_by == user()->id))
-                                        <div class="task_view ml-2">
-                                            <a href="javascript:;" data-article-id="{{ $item->id }}"
-                                               class="task_view_more d-flex align-items-center justify-content-center delete-article">
-                                                <i class="fa fa-trash icons mr-2"></i> @lang('app.delete')
-                                            </a>
-                                        </div>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endif
+                            @if (in_array('admin', user_roles()) || in_array($item->to, user_roles()))
+                                <tr>
+                                    <td>{{ $key + 1 }}</td>
+                                    <td>
+                                        <a href="{{ route('knowledgebase.show', $item->id) }}"
+                                           class="openRightModal text-darkest-grey d-block">{{ $item->heading }}</a>
+                                    </td>
+                                    <td>{{ ucfirst($item->knowledgebasecategory->name) }}</td>
+                                    <td>{{ ucfirst($item->to) }}</td>
+                                    <td class="text-right">
+                                        @if ($editKnowledgebasePermission == 'all' || ($editKnowledgebasePermission == 'added' && $item->added_by == user()->id))
+                                            <div class="task_view">
+                                                <a href="{{ route('knowledgebase.edit', $item->id) }}"
+                                                   class="task_view_more d-flex align-items-center justify-content-center openRightModal">
+                                                    <i class="fa fa-edit icons mr-2"></i> @lang('app.edit')
+                                                </a>
+                                            </div>
+                                        @endif
+                                        @if ($deleteKnowledgebasePermission == 'all' || ($deleteKnowledgebasePermission == 'added' && $item->added_by == user()->id))
+                                            <div class="task_view ml-2">
+                                                <a href="javascript:;" data-article-id="{{ $item->id }}"
+                                                   class="task_view_more d-flex align-items-center justify-content-center delete-article">
+                                                    <i class="fa fa-trash icons mr-2"></i> @lang('app.delete')
+                                                </a>
+                                            </div>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endif
                         @empty
                             <x-cards.no-record-found-list colspan="5"></x-cards.no-record-found-list>
                         @endforelse

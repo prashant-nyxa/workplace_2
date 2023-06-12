@@ -380,7 +380,7 @@ class GlobalSetting extends BaseModel
             return asset('img/worksuite-logo.png');
         }
 
-        return asset_url('app-logo/' . $this->light_logo);
+        return asset_url_local_s3('app-logo/' . $this->light_logo, true, 'image');
 
     }
 
@@ -390,7 +390,7 @@ class GlobalSetting extends BaseModel
             return asset('img/worksuite-logo.png');
         }
 
-        return asset_url('app-logo/' . $this->logo);
+        return asset_url_local_s3('app-logo/' . $this->logo, true, 'image');
     }
 
     public function getLightLogoUrlAttribute()
@@ -399,7 +399,7 @@ class GlobalSetting extends BaseModel
             return asset('img/worksuite-logo.png');
         }
 
-        return asset_url('app-logo/' . $this->light_logo);
+        return asset_url_local_s3('app-logo/' . $this->light_logo, true, 'image');
     }
 
     public function getDarkLogoUrlAttribute()
@@ -409,7 +409,7 @@ class GlobalSetting extends BaseModel
             return asset('img/worksuite-logo.png');
         }
 
-        return asset_url('app-logo/' . $this->logo);
+        return asset_url_local_s3('app-logo/' . $this->logo, true, 'image');
     }
 
     public function getLoginBackgroundUrlAttribute()
@@ -419,7 +419,7 @@ class GlobalSetting extends BaseModel
             return null;
         }
 
-        return asset_url('login-background/' . $this->login_background);
+        return asset_url_local_s3('login-background/' . $this->login_background);
     }
 
     public function getShowPublicMessageAttribute()
@@ -443,7 +443,7 @@ class GlobalSetting extends BaseModel
             return asset('favicon.png');
         }
 
-        return asset_url('favicon/' . $this->favicon);
+        return asset_url_local_s3('favicon/' . $this->favicon, true, 'image');
     }
 
     public static function checkListCompleted()

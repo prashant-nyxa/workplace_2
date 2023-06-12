@@ -38,6 +38,7 @@ class StorageSettingController extends AccountBaseController
         $this->awsCredentials = StorageSetting::where('filesystem', 'aws_s3')->first();
         $this->digitalOceanCredentials = StorageSetting::where('filesystem', 'digitalocean')->first();
         $this->wasabiCredentials = StorageSetting::where('filesystem', 'wasabi')->first();
+        $this->minioCredentials = StorageSetting::where('filesystem', 'minio')->first();
         $this->localCredentials = StorageSetting::where('filesystem', 'local')->first();
 
         if (!is_null($this->awsCredentials)) {
@@ -50,6 +51,10 @@ class StorageSettingController extends AccountBaseController
 
         if (!is_null($this->wasabiCredentials)) {
             $this->wasabiKeys = json_decode($this->wasabiCredentials->auth_keys);
+        }
+
+        if (!is_null($this->minioCredentials)) {
+            $this->minioKeys = json_decode($this->minioCredentials->auth_keys);
         }
 
         $this->localFilesCount = FileStorage::where('storage_location', 'local')->count();
@@ -100,6 +105,18 @@ class StorageSettingController extends AccountBaseController
                 'secret' => $request->aws_secret,
                 'region' => $request->aws_region,
                 'bucket' => $request->aws_bucket,
+            ];
+            $storage->auth_keys = json_encode($arrayResponse);
+            break;
+
+        case 'minio':
+            $arrayResponse = [
+                'driver' => 's3',
+                'key' => $request->minio_key,
+                'secret' => $request->minio_secret,
+                'region' => $request->minio_region,
+                'bucket' => $request->minio_bucket,
+                'endpoint' => $request->minio_endpoint,
             ];
             $storage->auth_keys = json_encode($arrayResponse);
             break;
@@ -156,6 +173,12 @@ class StorageSettingController extends AccountBaseController
 
         foreach ($files as $file) {
             $filePath = public_path(Files::UPLOAD_FOLDER . '/' . $file->path . '/' . $file->filename);
+
+            if (!File::exists($filePath)) {
+                $file->delete();
+                continue;
+            }
+
             $contents = File::get($filePath);
             $uploaded = Storage::disk(config('filesystems.default'))->put($file->path . '/' . $file->filename, $contents);
 
@@ -166,7 +189,7 @@ class StorageSettingController extends AccountBaseController
             }
         }
 
-        return Reply::successWithData(__('messages.filesMoveToAwsSuccessfully'), ['fileurl' => 'done']);
+        return Reply::successWithData(__('messages.filesMoveToCloudSuccessfully'), ['fileurl' => 'done']);
     }
 
     private function deleteFileFromLocal($filePath)

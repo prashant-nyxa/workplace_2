@@ -214,9 +214,7 @@
         <div class="d-flex px-4 py-3">
             <div class="form-group">
                 <x-forms.input-group>
-                    <select class="form-control select-picker" data-live-search="true" data-size="8"
-                            id="add-products">
-                        <option value="">{{ __('app.select') . ' ' . __('app.product') }}</option>
+                    <select class="form-control select-picker" data-live-search="true" data-size="8" id="add-products" title="{{ __('app.menu.selectProduct') }}">
                         @foreach ($products as $item)
                             <option data-content="{{ $item->title }}" value="{{ $item->id }}">
                                 {{ $item->title }}</option>
@@ -224,7 +222,7 @@
                     </select>
                     @if ($addProductPermission == 'all' || $addProductPermission == 'added')
                         <x-slot name="append">
-                            <a href="{{ route('products.create') }}" data-redirect-url="{{ url()->full() }}"
+                            <a href="{{ route('products.create') }}" data-redirect-url="no"
                                class="btn btn-outline-secondary border-grey openRightModal"
                                data-toggle="tooltip"
                                data-original-title="{{ __('app.add').' '.__('modules.dashboard.newproduct') }}">@lang('app.add')</a>
@@ -856,7 +854,7 @@
             calculateTotal();
         });
 
-        $('#saveInvoiceForm').on('change', '.type, #discount_type', function () {
+        $('#saveInvoiceForm').on('change', '.type, #discount_type, #calculate_tax', function () {
             var quantity = $(this).closest('.item-row').find('.quantity').val();
             var perItemCost = $(this).closest('.item-row').find('.cost_per_item').val();
             var amount = (quantity * perItemCost);

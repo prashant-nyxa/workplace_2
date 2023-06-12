@@ -371,8 +371,8 @@ $changeEmployeeRolePermission = user()->permission('change_employee_role');
                     <div class="col-lg-3 col-md-6">
                         <x-forms.select fieldId="marital_status" :fieldLabel="__('modules.employees.maritalStatus')"
                             fieldName="marital_status" :fieldPlaceholder="__('placeholders.date')">
-                            <option value="married" @if($employee->employeeDetail->marital_status == 'married') selected @endif>Married</option>
-                            <option value="unmarried" @if($employee->employeeDetail->marital_status == 'unmarried') selected @endif>Unmarried</option>
+                            <option value="married" @if($employee->employeeDetail->marital_status == 'married') selected @endif>@lang('modules.leaves.married')</option>
+                            <option value="unmarried" @if($employee->employeeDetail->marital_status == 'unmarried') selected @endif>@lang('modules.leaves.unmarried')</option>
                         </x-forms.select>
                     </div>
 

@@ -114,7 +114,7 @@ class NewProjectNote extends BaseNotification
                 ->from(config('app.name'))
                 ->image($slack->slack_logo_url)
                 ->to('@' . $notifiable->employee[0]->slack_username)
-                ->content('*' . __('email.projectNote.subject') . '*' . "\n" . __('email.projectNote.mentionNote') . ' - ' . mb_ucwords($this->project->project_name));
+                ->content('*' . __('email.projectNote.subject') . '*' . "\n" . __('email.projectNote.mentionText') . ' - ' . mb_ucwords($this->project->project_name));
 
         }
 

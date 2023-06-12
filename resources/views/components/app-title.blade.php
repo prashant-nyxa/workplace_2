@@ -16,7 +16,11 @@
 
                         @if (Request::segment($i) != 'account')
                             <a href="{{str_contains(url()->current(),'public')?'/public'.$link:$link }}" class="text-lightest">
-                                {{ (Lang::has('app.'.str_replace('-', ' ', Request::segment($i))))?__('app.'.str_replace('-', ' ', Request::segment($i))): ucwords(str_replace('-', ' ', Request::segment($i)))}}
+                                @php
+                                    $langKey = 'app.'.str_replace('-', ' ', Request::segment($i));
+                                @endphp
+
+                                {{ Lang::has($langKey) ? __($langKey) : ucwords(str_replace('-', ' ', Request::segment($i)))}}
                 </a> &bull;
                         @endif
                     @else

@@ -72,7 +72,7 @@
 <script>
     $(document).ready(function() {
 
-        quillImageLoad('#description');
+        quillMention(null, '#description');
 
         // show/hide project detail
         $(document).on('change', 'input[type=radio][name=to]', function() {

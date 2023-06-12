@@ -8,6 +8,7 @@
 <head>
     <meta charset="utf-8">
     <title>@lang('app.order')</title>
+    @includeIf('invoices.pdf.invoice_pdf_css')
 
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +33,7 @@
             margin: 0;
             padding: 0;
             border: 0;
-            font-family: Verdana, Arial, Helvetica, sans-serif;
+            /*font-family: Verdana, Arial, Helvetica, sans-serif;*/
             /* font-size: 80%; */
             vertical-align: baseline;
         }

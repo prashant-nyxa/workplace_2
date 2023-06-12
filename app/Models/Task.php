@@ -389,7 +389,7 @@ class Task extends BaseModel
                     $q->where('is_private', 0);
 
                     if (auth()->user()) {
-                        $q->orWhere('created_by', auth()->user()->id);
+                        $q->orWhere('created_by', user()->id);
                     }
                 }
             );
@@ -425,7 +425,7 @@ class Task extends BaseModel
                     $q->where('is_private', 0);
 
                     if (auth()->user()) {
-                        $q->orWhere('created_by', auth()->user()->id);
+                        $q->orWhere('created_by', user()->id);
                     }
                 }
             );
@@ -516,7 +516,7 @@ class Task extends BaseModel
     {
         return $this->hasMany(MentionUser::class, 'task_id');
     }
-    
+
     public static function projectTaskCount($projectID)
     {
         $task = Task::where('project_id', $projectID)->orderBy('id', 'desc')->first();

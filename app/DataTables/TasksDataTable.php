@@ -247,13 +247,13 @@ class TasksDataTable extends BaseDataTable
 
         $datatables->editColumn(
             'clientName', function ($row) {
-                return ($row->clientName) ? mb_ucwords($row->clientName) : '-';
+                return ($row->clientName) ? $row->clientName : '--';
             }
         );
 
         $datatables->addColumn(
             'task', function ($row) {
-                return ucfirst($row->heading);
+                return $row->heading;
             }
         );
         $datatables->addColumn(
@@ -271,12 +271,9 @@ class TasksDataTable extends BaseDataTable
             }
         );
 
-
-        $datatables->addColumn(
-            'task', function ($row) {
-                return ucfirst($row->heading);
-            }
-        );
+        $datatables->addColumn('task_project_name', function ($row) {
+            return !is_null($row->project_id) ? $row->project_name : '--';
+        });
         $datatables->addColumn(
             'timeLogged', function ($row) {
 
@@ -321,7 +318,16 @@ class TasksDataTable extends BaseDataTable
                     $labels .= '<span class="badge badge-secondary mr-1" style="background-color: ' . $label->label_color . '">' . $label->label_name . '</span>';
                 }
 
-                return BaseModel::clickAbleLink(route('tasks.show', [$row->id]), $row->heading, $subTask . ' ' . $private . ' ' . $pin . ' ' . $timer . ' ' . $labels);
+                $name = '';
+
+                if (!is_null($row->project_id) && !is_null($row->id)) {
+                    $name .= '<h5 class="f-13 text-darkest-grey mb-0">' . $row->heading . '</a></h5><div class="text-muted f-11">' . $row->project_name . '</div>';
+                }
+                else if (!is_null($row->id)) {
+                    $name .= $row->heading;
+                }
+
+                return BaseModel::clickAbleLink(route('tasks.show', [$row->id]), $name, $subTask . ' ' . $private . ' ' . $pin . ' ' . $timer . ' ' . $labels);
 
             }
         );
@@ -363,16 +369,6 @@ class TasksDataTable extends BaseDataTable
                 return ucfirst($row->boardColumn->column_name);
             }
         );
-        $datatables->editColumn(
-            'project_name', function ($row) {
-
-                if (is_null($row->project_id)) {
-                    return ' -- ';
-                }
-
-                return '<a href="' . route('projects.show', $row->project_id) . '" class="text-darkest-grey">' . ucfirst($row->project_name) . '</a>';
-            }
-        );
 
         $datatables->setRowId(
             function ($row) {
@@ -392,7 +388,7 @@ class TasksDataTable extends BaseDataTable
         // CustomField For export
         $customFieldColumns = CustomField::customFieldData($datatables, Task::CUSTOM_FIELD_MODEL);
 
-        $datatables->rawColumns(array_merge(['short_code', 'board_column', 'action', 'project_name', 'clientName', 'due_date', 'users', 'heading', 'check', 'timeLogged', 'timer', 'start_date'], $customFieldColumns));
+        $datatables->rawColumns(array_merge(['short_code', 'board_column', 'action', 'clientName', 'due_date', 'users', 'heading', 'check', 'timeLogged', 'timer', 'start_date'], $customFieldColumns));
 
         return $datatables;
     }
@@ -421,7 +417,7 @@ class TasksDataTable extends BaseDataTable
         $model = $model->leftJoin('projects', 'projects.id', '=', 'tasks.project_id')
             ->leftJoin('users as client', 'client.id', '=', 'projects.client_id')
             ->join('taskboard_columns', 'taskboard_columns.id', '=', 'tasks.board_column_id')
-            ->leftJoin('mention_users', 'mention_users.project_id', 'tasks.id');
+            ->leftJoin('mention_users', 'mention_users.task_id', 'tasks.id');
 
         if (($this->viewUnassignedTasksPermission == 'all'
             && !in_array('client', user_roles())
@@ -432,14 +428,15 @@ class TasksDataTable extends BaseDataTable
                 ->leftJoin('users as member', 'task_users.user_id', '=', 'member.id');
         }
         else {
-            $model->join('task_users', 'task_users.task_id', '=', 'tasks.id')
-                ->join('users as member', 'task_users.user_id', '=', 'member.id');
+            $model->leftJoin('task_users', 'task_users.task_id', '=', 'tasks.id')
+                ->leftJoin('users as member', 'task_users.user_id', '=', 'member.id');
+
         }
 
         $model->leftJoin('users as creator_user', 'creator_user.id', '=', 'tasks.created_by')
             ->leftJoin('task_labels', 'task_labels.task_id', '=', 'tasks.id')
             ->selectRaw(
-                'tasks.id, tasks.task_short_code, tasks.added_by, projects.project_name, projects.project_admin, tasks.heading, client.name as clientName, creator_user.name as created_by, creator_user.image as created_image, tasks.board_column_id,
+                'tasks.id, tasks.task_short_code, tasks.start_date, tasks.added_by, projects.project_name, projects.project_admin, tasks.heading, client.name as clientName, creator_user.name as created_by, creator_user.image as created_image, tasks.board_column_id,
              tasks.due_date, taskboard_columns.column_name as board_column, taskboard_columns.label_color,
               tasks.project_id, tasks.is_private ,( select count("id") from pinned where pinned.task_id = tasks.id and pinned.user_id = ' . user()->id . ') as pinned_task'
             )
@@ -532,6 +529,7 @@ class TasksDataTable extends BaseDataTable
                 $model->where(
                     function ($q) use ($request) {
                         $q->where('task_users.user_id', '=', user()->id);
+                          $q->orWhere('mention_users.user_id', user()->id);
 
                         if ($this->viewUnassignedTasksPermission == 'all' && !in_array('client', user_roles()) && $request->assignedTo == 'all') {
                             $q->orWhereDoesntHave('users');
@@ -544,13 +542,26 @@ class TasksDataTable extends BaseDataTable
                 );
 
                 if ($projectId != 0 && $projectId != null && $projectId != 'all' && !in_array('client', user_roles())) {
-                    $model->where('projects.project_admin', '<>', user()->id);
+                    $model->where(
+                        function ($q) use ($request) {
+                            $q->where('projects.project_admin', '<>', user()->id)
+                                ->orWhere('mention_users.user_id', user()->id);
+
+                        }
+                    );
+
                 }
 
             }
 
             if ($this->viewTaskPermission == 'added') {
-                $model->where('tasks.added_by', '=', user()->id);
+                $model->where(
+                    function ($q) use ($request) {
+                        $q->where('tasks.added_by', '=', user()->id)
+                            ->orWhere('mention_users.user_id', user()->id);
+
+                    }
+                );
             }
 
             if ($this->viewTaskPermission == 'both') {
@@ -558,8 +569,8 @@ class TasksDataTable extends BaseDataTable
                 $model->where(
                     function ($q) use ($request) {
                         $q->where('task_users.user_id', '=', user()->id);
-                        $q->orWhere('tasks.added_by', '=', user()->id);
-                        $q->orWhere('mention_users.user_id', user()->id);
+                        $q->orWhere('tasks.added_by', '=', user()->id)
+                            ->orWhere('mention_users.user_id', user()->id);
 
                         if (in_array('client', user_roles())) {
                             $q->orWhere('projects.client_id', '=', user()->id);
@@ -672,9 +683,11 @@ class TasksDataTable extends BaseDataTable
             ],
             __('app.id') => ['data' => 'id', 'name' => 'id', 'title' => __('app.id'), 'visible' => showId()],
             __('modules.taskCode') => ['data' => 'short_code', 'name' => 'task_short_code', 'title' => __('modules.taskCode')],
-            __('timer') . ' ' => ['data' => 'timer', 'name' => 'timer', 'exportable' => false, 'searchable' => false, 'sortable' => false, 'title' => '', 'class' => 'text-right'],
+            __('app.timer') . ' ' => ['data' => 'timer', 'name' => 'timer', 'exportable' => false, 'searchable' => false, 'sortable' => false, 'title' => '', 'class' => 'text-right'],
             __('app.task') => ['data' => 'heading', 'name' => 'heading', 'exportable' => false, 'title' => __('app.task')],
-            __('app.menu.tasks') . ' ' => ['data' => 'task', 'name' => 'heading', 'visible' => false, 'title' => __('app.menu.tasks')],            __('modules.tasks.assigned') => ['data' => 'name', 'name' => 'name', 'visible' => false, 'title' => __('modules.tasks.assigned')],
+            __('app.menu.tasks') . ' ' => ['data' => 'task', 'name' => 'heading', 'visible' => false, 'title' => __('app.menu.tasks')],
+            __('app.project') => ['data' => 'task_project_name', 'visible' => false, 'name' => 'task_project_name', 'title' => __('app.project')],
+            __('modules.tasks.assigned') => ['data' => 'name', 'name' => 'name', 'visible' => false, 'title' => __('modules.tasks.assigned')],
             __('app.startDate') => ['data' => 'start_date', 'name' => 'start_date', 'title' => __('app.startDate')],
             __('app.dueDate') => ['data' => 'due_date', 'name' => 'due_date', 'title' => __('app.dueDate')],
             __('app.completedOn') => ['data' => 'completed_on', 'name' => 'completed_on', 'title' => __('app.completedOn')],

@@ -40,22 +40,22 @@ class TaskNoteObserver
 
                 $note->mentionUser()->sync(request()->mention_user_id);
 
-                $task_users = json_decode($task->taskUsers->pluck('user_id'));
+                $taskUsers = json_decode($task->taskUsers->pluck('user_id'));
 
-                $mention_ids = json_decode($note->mentionNote->pluck('user_id'));
+                $mentionIds = json_decode($note->mentionNote->pluck('user_id'));
 
-                $mention_userId = array_intersect($mention_ids, $task_users);
+                $mentionUserId = array_intersect($mentionIds, $taskUsers);
 
-                if ($mention_userId != null && $mention_userId != '') {
-                    event(new TaskNoteMentionEvent($task, $note->created_at, $mention_userId));
+                if ($mentionUserId != null && $mentionUserId != '') {
 
+                    event(new TaskNoteMentionEvent($task, $note->created_at, $mentionUserId));
                 }
 
-                $unmention_ids = array_diff($task_users, $mention_ids);
+                $unmentionIds = array_diff($taskUsers, $mentionIds);
 
-                if ($unmention_ids != null && $unmention_ids != '') {
+                if ($unmentionIds != null && $unmentionIds != '') {
 
-                    $task_users_note = User::whereIn('id', $unmention_ids)->get();
+                    $taskUsersNote = User::whereIn('id', $unmentionIds)->get();
 
                     if ($task->project->client_id != null && $task->project->allow_client_notification == 'enable') {
 
@@ -63,7 +63,7 @@ class TaskNoteObserver
 
                     }
 
-                    event(new TaskNoteEvent($task, $note->created_at, $task_users_note));
+                    event(new TaskNoteEvent($task, $note->created_at, $taskUsersNote));
 
                 }
 
@@ -86,18 +86,18 @@ class TaskNoteObserver
     public function updating(TaskNote $note)
     {
 
-        $mentioned_user = MentionUser::where('task_note_id', $note->id)->pluck('user_id');
-        $request_mention_ids = request()->mention_user_id;
+        $mentionedUser = MentionUser::where('task_note_id', $note->id)->pluck('user_id');
+        $requestMentionIds = request()->mention_user_id;
         $newMention = [];
         $note->mentionUser()->sync(request()->mention_user_id);
 
-        if ($request_mention_ids != null) {
+        if ($requestMentionIds != null) {
 
-            foreach ($request_mention_ids as $value) {
+            foreach ($requestMentionIds as $value) {
 
-                if (($mentioned_user) != null) {
+                if (($mentionedUser) != null) {
 
-                    if (!in_array($value, json_decode($mentioned_user))) {
+                    if (!in_array($value, json_decode($mentionedUser))) {
 
                         $newMention[] = $value;
                     }

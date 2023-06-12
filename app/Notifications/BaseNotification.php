@@ -41,12 +41,12 @@ class BaseNotification extends Notification implements ShouldQueue
         $replyEmail = $companyEmail = $smtpSetting->mail_from_email;
 
 
+        $globalSetting = GlobalSetting::first();
+        Config::set('app.logo', $globalSetting->logo_url);
+
         if (isWorksuite()) {
             return $build->from($companyEmail, $companyName);
         }
-
-        $globalSetting = GlobalSetting::first();
-        Config::set('app.logo', $globalSetting->logo_url);
 
         if (!is_null($company)) {
             $replyName = $company->company_name;

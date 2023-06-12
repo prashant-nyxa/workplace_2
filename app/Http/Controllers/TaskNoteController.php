@@ -82,9 +82,9 @@ class TaskNoteController extends AccountBaseController
         abort_403(!($this->editTaskNotePermission == 'all' || ($this->editTaskNotePermission == 'added' && $this->note->added_by == user()->id)));
 
         $taskuserData = [];
-        $users_data = $this->note->task->users;
+        $usersData = $this->note->task->users;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
             $url = route('employees.show', [$user->id]);
 
             $taskuserData[] = ['id' => $user->id, 'value' => $user->name, 'image' => $user->image_url, 'link' => $url];

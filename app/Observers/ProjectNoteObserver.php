@@ -38,24 +38,24 @@ class ProjectNoteObserver
 
             $projectNote->mentionUser()->sync(request()->mention_user_id);
 
-            $project_users = json_decode($project->projectMembers->pluck('id'));
+            $projectUsers = json_decode($project->projectMembers->pluck('id'));
 
-            $mention_ids = json_decode($projectNote->mentionNote->pluck('user_id'));
+            $mentionIds = json_decode($projectNote->mentionNote->pluck('user_id'));
 
-            $mention_userId = array_intersect($mention_ids, $project_users);
+            $mentionUserId = array_intersect($mentionIds, $projectUsers);
 
-            if ($mention_userId != null && $mention_userId != '') {
+            if ($mentionUserId != null && $mentionUserId != '') {
 
-                event(new ProjectNoteMentionEvent($project, $projectNote->created_at, $mention_userId));
+                event(new ProjectNoteMentionEvent($project, $projectNote->created_at, $mentionUserId));
 
             }
 
-            $unmention_ids = array_diff($project_users, $mention_ids);
+            $unmentionIds = array_diff($projectUsers, $mentionIds);
 
-            if ($unmention_ids != null && $unmention_ids != '') {
+            if ($unmentionIds != null && $unmentionIds != '') {
 
-                $project_note_users = User::whereIn('id', $unmention_ids)->get();
-                event(new ProjectNoteEvent($project, $projectNote->created_at, $project_note_users));
+                $projectNoteUsers = User::whereIn('id', $unmentionIds)->get();
+                event(new ProjectNoteEvent($project, $projectNote->created_at, $projectNoteUsers));
 
             }
 
@@ -70,20 +70,20 @@ class ProjectNoteObserver
     public function updating(ProjectNote $projectNote)
     {
 
-        $mentioned_user = MentionUser::where('project_note_id', $projectNote->id)->pluck('user_id');
+        $mentionedUser = MentionUser::where('project_note_id', $projectNote->id)->pluck('user_id');
 
-        $request_mention_ids = explode(',', (request()->mention_user_id));
+        $requestMentionIds = explode(',', (request()->mention_user_id));
         $project = $projectNote->project;
         $newMention = [];
-        $projectNote->mentionUser()->sync($request_mention_ids);
+        $projectNote->mentionUser()->sync($requestMentionIds);
 
-        if ($request_mention_ids != null) {
+        if ($requestMentionIds != null) {
 
-            foreach ($request_mention_ids as $value) {
+            foreach ($requestMentionIds as $value) {
 
-                if (($mentioned_user) != null) {
+                if (($mentionedUser) != null) {
 
-                    if (!in_array($value, json_decode($mentioned_user))) {
+                    if (!in_array($value, json_decode($mentionedUser))) {
 
                         $newMention[] = $value;
                     }
@@ -92,7 +92,7 @@ class ProjectNoteObserver
                 }
 
             }
-            
+
             if ($newMention != null) {
 
                 event(new ProjectNoteMentionEvent($project, $projectNote->created_at, $newMention));

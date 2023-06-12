@@ -85,9 +85,9 @@ class TaskCommentController extends AccountBaseController
     {
         $this->comment = TaskComment::with('user', 'task')->findOrFail($id);
         $taskuserData = [];
-        $users_data = $this->comment->task->users;
+        $usersData = $this->comment->task->users;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
             $url = route('employees.show', [$user->id]);
 
             $taskuserData[] = ['id' => $user->id, 'value' => $user->name, 'image' => $user->image_url, 'link' => $url];

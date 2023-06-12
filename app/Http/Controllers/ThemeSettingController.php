@@ -35,7 +35,7 @@ class ThemeSettingController extends AccountBaseController
         $this->projectAdminTheme = $themes['project_admin'][0];
         $this->employeeTheme = $themes['employee'][0];
         $this->clientTheme = $themes['client'][0];
-        
+
         return view('theme-settings.index', $this->data);
     }
 
@@ -69,7 +69,7 @@ class ThemeSettingController extends AccountBaseController
 
         if ($request->hasFile('logo')) {
             Files::deleteFile($setting->logo, 'app-logo');
-            $setting->logo = Files::upload($request->logo, 'app-logo');
+            $setting->logo = Files::uploadLocalOrS3($request->logo, 'app-logo');
         }
 
 
@@ -80,7 +80,7 @@ class ThemeSettingController extends AccountBaseController
 
         if ($request->hasFile('light_logo')) {
             Files::deleteFile($setting->light_logo, 'app-logo');
-            $setting->light_logo = Files::upload($request->light_logo, 'app-logo');
+            $setting->light_logo = Files::uploadLocalOrS3($request->light_logo, 'app-logo');
         }
 
         if ($request->login_background_delete == 'yes') {
@@ -90,7 +90,7 @@ class ThemeSettingController extends AccountBaseController
 
         if ($request->hasFile('login_background')) {
             Files::deleteFile($setting->login_background, 'login-background');
-            $setting->login_background = Files::upload($request->login_background, 'login-background');
+            $setting->login_background = Files::uploadLocalOrS3($request->login_background, 'login-background');
         }
 
 
@@ -100,7 +100,7 @@ class ThemeSettingController extends AccountBaseController
         }
 
         if ($request->hasFile('favicon')) {
-            $setting->favicon = Files::upload($request->favicon, 'favicon');
+            $setting->favicon = Files::uploadLocalOrS3($request->favicon, 'favicon');
         }
 
         $setting->sidebar_logo_style = $request->sidebar_logo_style;

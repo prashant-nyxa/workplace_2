@@ -21,8 +21,8 @@ class TaskCommentMentionListener
     {
         if (isset($event->mentionuser)) {
 
-            $mention_user_id = $event->mentionuser;
-            $mentionUser = User::whereIn('id', ($mention_user_id))->get();
+            $mentionUserId = $event->mentionuser;
+            $mentionUser = User::whereIn('id', ($mentionUserId))->get();
             Notification::send($mentionUser, new TaskCommentMention($event->task, $event->comment));
 
         }

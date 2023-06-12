@@ -62,7 +62,7 @@ class ProposalDataTable extends BaseDataTable
                             </a>';
 
                 if (!$row->signature && $this->editProposalPermission == 'all' || ($this->editProposalPermission == 'added' && user()->id == $row->added_by)) {
-                    $action .= '<a class="dropdown-item openRightModal" href="' . route('proposals.edit', [$row->id]) . '">
+                    $action .= '<a class="dropdown-item" href="' . route('proposals.edit', [$row->id]) . '">
                                 <i class="fa fa-edit mr-2"></i>
                                 ' . trans('app.edit') . '
                             </a>';

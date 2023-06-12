@@ -86,10 +86,11 @@ class PublicUrlController extends Controller
             Files::createDirectoryIfNotExist('contract/sign');
 
             File::put(public_path() . '/' . Files::UPLOAD_FOLDER . '/contract/sign/' . $imageName, base64_decode($image));
+            Files::uploadLocalFile($imageName, 'contract/sign', $this->company->id);
         }
         else {
             if ($request->hasFile('image')) {
-                $imageName = Files::upload($request->image, 'contract/sign', 300);
+                $imageName = Files::uploadLocalOrS3($request->image, 'contract/sign', 300);
             }
         }
 
@@ -232,10 +233,11 @@ class PublicUrlController extends Controller
             Files::createDirectoryIfNotExist('estimate/accept');
 
             File::put(public_path() . '/' . Files::UPLOAD_FOLDER . '/estimate/accept/' . $imageName, base64_decode($image));
+            Files::uploadLocalFile($imageName, 'estimate/accept', $estimate->company_id);
         }
         else {
             if ($request->hasFile('image')) {
-                $imageName = Files::upload($request->image, 'estimate/accept/', 300);
+                $imageName = Files::uploadLocalOrS3($request->image, 'estimate/accept/', 300);
             }
         }
 

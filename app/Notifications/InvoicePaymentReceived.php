@@ -85,7 +85,7 @@ class InvoicePaymentReceived extends BaseNotification
             $actionBtn = __('email.invoices.action');
         }
 
-        $message .= (isset($client->name)) ? __('by').' '.mb_ucwords($client->name).'.' : '.';
+        $message .= (isset($client->name)) ? __('app.by').' '.mb_ucwords($client->name).'.' : '.';
 
         $url = getDomainSpecificUrl($url, $this->company);
 

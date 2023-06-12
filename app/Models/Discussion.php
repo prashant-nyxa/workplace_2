@@ -69,7 +69,6 @@ class Discussion extends BaseModel
     use HasCompany;
 
     protected $guarded = ['id'];
-    protected $dates = ['last_reply_at'];
     protected $casts = [
         'last_reply_at' => 'datetime',
     ];

@@ -229,6 +229,17 @@
         $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
         $.ajaxModal(MODAL_LG, url);
     });
+
+    $('body').on('click', '#send-test-email-btn', function () {
+        $.easyAjax({
+            container: "#testEmail",
+            url: "{{route('smtp_settings.send_test_mail')}}",
+            type: "GET",
+            messagePosition: "inline",
+            blockUI: true,
+            data: $('#testEmail').serialize(),
+        })
+    });
 </script>
 <script>
     @if ($smtpSetting->mail_driver == 'mail')

@@ -110,12 +110,12 @@ class InvoiceSetting extends BaseModel
 
     public function getLogoUrlAttribute()
     {
-        return (is_null($this->logo)) ? $this->company->logo_url : asset_url('app-logo/' . $this->logo);
+        return (is_null($this->logo)) ? $this->company->logo_url : asset_url_local_s3('app-logo/' . $this->logo);
     }
 
     public function getAuthorisedSignatorySignatureUrlAttribute()
     {
-        return (is_null($this->authorised_signatory_signature)) ? '' : asset_url('app-logo/' . $this->authorised_signatory_signature);
+        return (is_null($this->authorised_signatory_signature)) ? '' : asset_url_local_s3('app-logo/' . $this->authorised_signatory_signature);
     }
 
     public function getIsChineseLangAttribute()

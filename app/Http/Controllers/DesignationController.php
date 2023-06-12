@@ -133,7 +133,7 @@ class DesignationController extends AccountBaseController
         $group->save();
 
         $redirectUrl = route('designations.index');
-        return Reply::successWithData(__('messages.designationUpdated'), ['redirectUrl' => $redirectUrl]);
+        return Reply::successWithData(__('messages.updateSuccess'), ['redirectUrl' => $redirectUrl]);
     }
 
     /**

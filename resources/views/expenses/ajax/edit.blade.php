@@ -28,6 +28,7 @@ $approveExpensePermission = user()->permission('approve_expenses');
                             @endforeach
                         </x-forms.select>
                     </div>
+                    <input type = "hidden" name = "mention_user_ids" id = "mentionUserId" class ="mention_user_ids">
 
                     <div class="col-md-6 col-lg-3">
                         <x-forms.number fieldId="exchange_rate" :fieldLabel="__('modules.currencySettings.exchangeRate')"
@@ -221,6 +222,8 @@ $approveExpensePermission = user()->permission('approve_expenses');
             });
         });
 
+        quillMention(null, '#description');
+
         const dp1 = datepicker('#purchase_date', {
             position: 'bl',
             dateSelected: new Date("{{ str_replace('-', '/', $expense->purchase_date) }}"),
@@ -231,7 +234,6 @@ $approveExpensePermission = user()->permission('approve_expenses');
         let userId = $('#user_id').val();
         getExpenseCategoryEmp(userId, categoryId);
 
-        quillImageLoad('#description');
 
         $('#user_id').change(function() {
             let userId = $(this).val();
@@ -280,6 +282,11 @@ $approveExpensePermission = user()->permission('approve_expenses');
         $('#save-expense-form').click(function() {
             let note = document.getElementById('description').children[0].innerHTML;
             document.getElementById('description-text').value = note;
+            var user = $('#description span[data-id]').map(function(){
+                            return $(this).attr('data-id')
+                        }).get();
+            var mention_user_id  =  $.makeArray(user);
+            $('#mentionUserId').val(mention_user_id.join(','));
             const url = "{{ route('expenses.update', $expense->id) }}";
             var data = $('#save-expense-data-form').serialize();
 

@@ -362,5 +362,6 @@ return array (
     'manage_sms_settings' => 'Manage Sms Settings',
     'manage_contract_setting' => 'Manage Contract Setting',
     'manage_custom_link_setting' => 'Manage Custom Link Setting',
+    'view_sales_report' => 'View Sales Report',
 
 );

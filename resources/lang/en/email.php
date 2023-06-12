@@ -5,6 +5,7 @@ return array(
         'subject' => 'New Event Created',
         'text' => 'We are excited to announce a new event that has been created and we would like to invite you to join us. To make it easier for you to save the date, we have attached an ICS file to this email that you can download and add to your calendar.',
         'action' => 'View Event',
+        'mentionSubject' => 'You have been mentioned in a event',
     ),
     'loginDashboard' => 'Go To Dashboard',
     'viewInvoice' => 'View Invoice',
@@ -53,7 +54,7 @@ return array(
             'mentionText' => 'You have been mentioned on New Project Note',
             'text' => 'New note added for',
             'action' => 'View Note',
-            'subject' => 'New note added for Project'
+            'subject' => 'New note added for Project',
     ),
     'newProject' => array(
         'subject' => 'New Project Added',
@@ -226,6 +227,8 @@ return array(
         'subject' => 'You have been assigned a ticket',
         'text' => 'You have been assigned a new ticket.',
         'action' => 'View Ticket',
+        'mentionSubject' => 'You have been mentioned in a ticket',
+        'mentionedText' => 'You have been mentioned in a new ticket',
     ),
     'subTaskComplete' => array(
         'subject' => 'Sub Task marked as complete',
@@ -250,13 +253,14 @@ return array(
         'subject' => 'New discussion started ',
         'action' => 'View Discussion',
         'mentionSubject' => 'Mentioned On Discussion',
-        'mentionContent' =>  'You have been mentioned on new Project Discussion',
+        'mentionContent' => 'You have been mentioned on new Project Discussion',
     ),
     'ticketReply' => array(
         'subject' => 'New ticket reply received',
         'receivedText' => 'You have received a reply on ticket ',
         'repliedText' => 'You have replied on ticket ',
         'action' => 'View Ticket',
+        'text' => 'You have received a reply on ticket ',
     ),
     'contractSign' => array(
         'subject' => 'Contract Signed',
@@ -269,6 +273,8 @@ return array(
     'newChat' => array(
         'subject' => 'New message received',
         'action' => 'View Message',
+        'mentionSubject' => 'Mentioned On Message',
+        'mentionContent' => 'You have been mentioned On message',
     ),
     'noticeUpdate' => array(
         'subject' => 'A notice has been updated',
@@ -425,4 +431,8 @@ return array(
         'subject' => 'Timelog Report for the date',
         'text' => 'Please find the timelog report in attachment.'
     ),
+    'rating' => array(
+        'subject' => 'Rating added on project',
+        'text' => 'Rating added on project-.',
+     ),
 );

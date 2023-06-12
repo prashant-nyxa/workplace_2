@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\Lead;
+use App\Models\LeadSource;
 use App\Models\LeadStatus;
 use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
@@ -12,6 +13,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Carbon;
 
 class ImportLeadJob implements ShouldQueue
 {
@@ -45,6 +47,12 @@ class ImportLeadJob implements ShouldQueue
             DB::beginTransaction();
             try {
 
+                $leadSource = null;
+
+                if (!empty(array_keys($this->columns, 'source'))) {
+                    $leadSource = LeadSource::where('type', $this->row[array_keys($this->columns, 'source')[0]])->where('company_id', $this->company?->id)->first();
+                }
+
                 $lead = new Lead();
                 $lead->company_id = $this->company?->id;
                 $lead->client_name = $this->row[array_keys($this->columns, 'name')[0]];
@@ -62,6 +70,8 @@ class ImportLeadJob implements ShouldQueue
                 $lead->address = !empty(array_keys($this->columns, 'address')) ? $this->row[array_keys($this->columns, 'address')[0]] : null;
                 $lead->currency_id = $this->company?->currency_id;
                 $lead->status_id = LeadStatus::where('default', 1)->first()->id ?? null;
+                $lead->source_id = $leadSource?->id;
+                $lead->created_at = !empty(array_keys($this->columns, 'created_at')) ? Carbon::parse($this->row[array_keys($this->columns, 'created_at')[0]]) : now();
                 $lead->save();
 
                 // Log search

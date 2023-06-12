@@ -259,7 +259,7 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
     {
         $gravatarHash = md5(strtolower(trim($this->email)));
 
-        return ($this->image) ? asset_url('avatar/' . $this->image) : 'https://www.gravatar.com/avatar/' . $gravatarHash . '.png?s=200&d=mp';
+        return ($this->image) ? asset_url_local_s3('avatar/' . $this->image) : 'https://www.gravatar.com/avatar/' . $gravatarHash . '.png?s=200&d=mp';
     }
 
     public function hasGravatar($email)

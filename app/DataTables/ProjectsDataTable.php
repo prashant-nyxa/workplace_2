@@ -370,7 +370,7 @@ class ProjectsDataTable extends BaseDataTable
             projects.status, users.name, client.name as client_name, client.email as client_email, projects.public, mention_users.user_id as mention_user,
            ( select count("id") from pinned where pinned.project_id = projects.id and pinned.user_id = ' . user()->id . ') as pinned_project'
             );
-            // dd($model->get());
+
         if ($request->pinned == 'pinned') {
             $model->join('pinned', 'pinned.project_id', 'projects.id');
             $model->where('pinned.user_id', user()->id);
@@ -384,8 +384,7 @@ class ProjectsDataTable extends BaseDataTable
                 if ($request->deadLineStartDate == '' && $request->deadLineEndDate == '') {
                     $model->whereDate('projects.deadline', '<', now(company()->timezone)->toDateString());
                 }
-            }
-            else {
+            } else {
                 $model->where('projects.status', $request->status);
             }
         }
@@ -438,6 +437,7 @@ class ProjectsDataTable extends BaseDataTable
                 function ($query) {
 
                     return $query->where('projects.added_by', user()->id)
+                        ->orWhere('mention_users.user_id', user()->id)
                         ->orWhere('projects.public', 1);
                 }
             );
@@ -458,6 +458,7 @@ class ProjectsDataTable extends BaseDataTable
                 function ($query) {
                     return $query->where('projects.added_by', user()->id)
                         ->orWhere('project_members.user_id', user()->id)
+                        ->orWhere('mention_users.user_id', user()->id)
                         ->orWhere('projects.public', 1);
                 }
             );

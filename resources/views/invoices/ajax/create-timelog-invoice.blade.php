@@ -525,7 +525,7 @@
             calculateTotal();
         });
 
-        $('#storePayments').on('change', '.type, #discount_type', function() {
+        $('#storePayments').on('change', '.type, #discount_type, #calculate_tax', function() {
             var quantity = $(this).closest('.item-row').find('.quantity').val();
             var perItemCost = $(this).closest('.item-row').find('.cost_per_item').val();
             var amount = (quantity * perItemCost);

@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Scopes\ActiveScope;
 use App\Traits\HasCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -93,6 +95,16 @@ class Event extends BaseModel
     public function files()
     {
         return $this->hasMany(EventFile::class, 'event_id')->orderBy('id', 'desc');
+    }
+
+    public function mentionUser(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'mention_users')->withoutGlobalScope(ActiveScope::class)->using(MentionUser::class);
+    }
+
+    public function mentionEvent(): HasMany
+    {
+        return $this->hasMany(MentionUser::class, 'event_id');
     }
 
 }

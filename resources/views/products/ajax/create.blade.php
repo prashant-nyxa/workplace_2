@@ -191,11 +191,11 @@
             },
             paramName: "file",
             maxFilesize: DROPZONE_MAX_FILESIZE,
-            maxFiles: 10,
+            maxFiles: DROPZONE_MAX_FILES,
             autoProcessQueue: false,
             uploadMultiple: true,
             addRemoveLinks: true,
-            parallelUploads: 10,
+            parallelUploads: DROPZONE_MAX_FILES,
             acceptedFiles: 'image/*',
             init: function () {
                 productDropzone = this;
@@ -210,8 +210,30 @@
         productDropzone.on('uploadprogress', function () {
             $.easyBlockUI();
         });
-        productDropzone.on('completemultiple', function () {
+        productDropzone.on('queuecomplete', function () {
             window.location.href = '{{ route("products.index") }}';
+        });
+        productDropzone.on('removedfile', function () {
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).removeClass("has-error");
+            $(label).removeClass("is-invalid");
+        });
+        productDropzone.on('error', function (file, message) {
+            productDropzone.removeFile(file);
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).find(".help-block").remove();
+            var helpBlockContainer = $(grp);
+
+            if (helpBlockContainer.length == 0) {
+                helpBlockContainer = $(grp);
+            }
+
+            helpBlockContainer.append('<div class="help-block invalid-feedback">' + message + '</div>');
+            $(grp).addClass("has-error");
+            $(label).addClass("is-invalid");
+
         });
         productDropzone.on('addedfile', function (file) {
             lastIndex++;
@@ -321,7 +343,10 @@
                     }
 
                     else{
-                        if ($(MODAL_XL).hasClass('show')) {
+                        if (response.redirectUrl == 'no') {
+                            getProductOptions();
+                            closeTaskDetail();
+                        } else if ($(MODAL_XL).hasClass('show')) {
                             $(MODAL_XL).modal('hide');
                             window.location.reload();
                         } else {
@@ -336,6 +361,20 @@
                 }
             });
         }
+
+
+        function getProductOptions() {
+            $.easyAjax({
+                url: "{{ route('products.options') }}",
+                type: "GET",
+                success: function (response) {
+                    $('#add-products').html(response.products);
+                    $('#add-products').val('');
+                    $('#add-products').selectpicker('refresh');
+                }
+            })
+        }
+
 
         $('#add-category').click(function () {
             const url = "{{ route('productCategory.create') }}";

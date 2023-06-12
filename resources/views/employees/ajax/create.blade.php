@@ -298,8 +298,8 @@ $addDesignationPermission = user()->permission('add_designation');
                     <div class="col-lg-3 col-md-6">
                         <x-forms.select fieldId="marital_status" :fieldLabel="__('modules.employees.maritalStatus')"
                             fieldName="marital_status" :fieldPlaceholder="__('placeholders.date')">
-                            <option value="unmarried">Unmarried</option>
-                            <option value="married">Married</option>
+                            <option value="unmarried">@lang('modules.leaves.unmarried')</option>
+                            <option value="married">@lang('modules.leaves.married')</option>
                         </x-forms.select>
                     </div>
 

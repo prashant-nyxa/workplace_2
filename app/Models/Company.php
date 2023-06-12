@@ -275,7 +275,7 @@ class Company extends BaseModel
             return global_setting()->light_logo_url;
         }
 
-        return asset_url('app-logo/' . $this->light_logo);
+        return asset_url_local_s3('app-logo/' . $this->light_logo, true, 'image');
 
     }
 
@@ -285,7 +285,7 @@ class Company extends BaseModel
             return global_setting()->dark_logo_url;
         }
 
-        return asset_url('app-logo/' . $this->logo);
+        return asset_url_local_s3('app-logo/' . $this->logo, true, 'image');
     }
 
     public function getLightLogoUrlAttribute()
@@ -294,7 +294,7 @@ class Company extends BaseModel
             return global_setting()->light_logo_url;
         }
 
-        return asset_url('app-logo/' . $this->light_logo);
+        return asset_url_local_s3('app-logo/' . $this->light_logo, true, 'image');
     }
 
     public function getDarkLogoUrlAttribute()
@@ -304,7 +304,7 @@ class Company extends BaseModel
             return asset('img/worksuite-logo.png');
         }
 
-        return asset_url('app-logo/' . $this->logo);
+        return asset_url_local_s3('app-logo/' . $this->logo, true, 'image');
     }
 
     public function getLoginBackgroundUrlAttribute()
@@ -314,7 +314,7 @@ class Company extends BaseModel
             return null;
         }
 
-        return asset_url('login-background/' . $this->login_background);
+        return asset_url_local_s3('login-background/' . $this->login_background);
     }
 
     public function getMomentDateFormatAttribute()
@@ -329,7 +329,7 @@ class Company extends BaseModel
             return global_setting()->favicon_url;
         }
 
-        return asset_url('favicon/' . $this->favicon);
+        return asset_url_local_s3('favicon/' . $this->favicon);
     }
 
     public function paymentGatewayCredentials(): HasOne

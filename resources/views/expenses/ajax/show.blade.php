@@ -68,8 +68,9 @@
             </div>
 
             <x-cards.data-row :label="__('app.description')"
-                :value="(!is_null($expense->description) ? strip_tags($expense->description) : '--')" />
-
+            :value="!empty($expense->description) ? $expense->description : '--'"
+            html="true"/>
+            
             <div class="col-12 px-0 pb-3 d-lg-flex d-md-flex d-block">
                 <p class="mb-0 text-lightest f-14 w-30 text-capitalize">
                     @lang('app.status')</p>

@@ -200,9 +200,9 @@
             <div class="d-flex flex-column float-right margin-top: 20px;">
                 <h6>@lang('modules.estimates.clientsignature')</h6>
                 <img src="{{ $contract->signature->signature }}" style="width: 200px;">
-                <p>Client Name:- {{ $contract->signature->full_name }}<br>
-                    Place:- {{ $contract->signature->place }}<br>
-                    Date:- {{ $contract->signature->date }}</p>
+                <p>@lang('app.client_name'):- {{ $contract->signature->full_name }}<br>
+                    @lang('app.place'):- {{ $contract->signature->place }}<br>
+                    @lang('app.date'):- {{ $contract->signature->date }}</p>
             </div>
             @endif
 
@@ -210,7 +210,7 @@
             <div class="d-flex flex-column">
                 <h6>@lang('modules.estimates.companysignature')</h6>
                 <img src="{{$contract->company_signature}}" style="width: 200px;">
-                <p>Date:- {{ $contract->sign_date }}</p>
+                <p>@lang('app.date'):- {{ $contract->sign_date }}</p>
             </div>
             @endif
 

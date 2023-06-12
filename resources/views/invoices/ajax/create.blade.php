@@ -297,8 +297,7 @@ $addProductPermission = user()->permission('add_product');
             <div class="col-md-3">
                 <div class="form-group c-inv-select mb-4">
                 <x-forms.input-group>
-                    <select class="form-control select-picker" data-live-search="true" data-size="8" id="add-products">
-                        <option value="">{{ __('app.select') . ' ' . __('app.product') }}</option>
+                    <select class="form-control select-picker" data-live-search="true" data-size="8" id="add-products" title="{{ __('app.menu.selectProduct') }}">
                         @foreach ($products as $item)
                             <option data-content="{{ $item->name }}" value="{{ $item->id }}">
                                 {{ $item->name }}</option>
@@ -311,7 +310,7 @@ $addProductPermission = user()->permission('add_product');
                     </x-slot>
                     @if ($addProductPermission == 'all' || $addProductPermission == 'added')
                         <x-slot name="append">
-                            <a href="{{ route('products.create') }}" data-redirect-url="{{ url()->full() }}"
+                            <a href="{{ route('products.create') }}" data-redirect-url="no"
                                 class="btn btn-outline-secondary border-grey openRightModal"
                                 data-toggle="tooltip" data-original-title="{{ __('app.add').' '.__('modules.dashboard.newproduct') }}">@lang('app.add')</a>
                         </x-slot>
@@ -900,11 +899,12 @@ $addProductPermission = user()->permission('add_product');
             },
             paramName: "file",
             maxFilesize: DROPZONE_MAX_FILESIZE,
-            maxFiles: 10,
+            maxFiles: DROPZONE_MAX_FILES,
             autoProcessQueue: false,
             uploadMultiple: true,
             addRemoveLinks: true,
-            parallelUploads: 10,
+            parallelUploads: DROPZONE_MAX_FILES,
+            acceptedFiles: DROPZONE_FILE_ALLOW,
             init: function () {
                 invoiceDropzone = this;
             }
@@ -918,8 +918,30 @@ $addProductPermission = user()->permission('add_product');
         invoiceDropzone.on('uploadprogress', function () {
             $.easyBlockUI();
         });
-        invoiceDropzone.on('completemultiple', function () {
+        invoiceDropzone.on('queuecomplete', function () {
             window.location.href = '{{ route("invoices.index") }}';
+        });
+        invoiceDropzone.on('removedfile', function () {
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).removeClass("has-error");
+            $(label).removeClass("is-invalid");
+        });
+        invoiceDropzone.on('error', function (file, message) {
+            invoiceDropzone.removeFile(file);
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).find(".help-block").remove();
+            var helpBlockContainer = $(grp);
+
+            if (helpBlockContainer.length == 0) {
+                helpBlockContainer = $(grp);
+            }
+
+            helpBlockContainer.append('<div class="help-block invalid-feedback">' + message + '</div>');
+            $(grp).addClass("has-error");
+            $(label).addClass("is-invalid");
+
         });
         invoiceDropzone.on('addedfile', function (file) {
             lastIndex++;
@@ -993,6 +1015,7 @@ $addProductPermission = user()->permission('add_product');
             position: 'bl',
             ...datepickerConfig
         });
+
         const dp2 = datepicker('#due_date', {
             position: 'bl',
             ...datepickerConfig
@@ -1092,10 +1115,10 @@ $addProductPermission = user()->permission('add_product');
         });
 
         $(".itemOldImage").next(".dropify-clear").trigger("click");
+
         var file = $('#sortable .dropify').dropify({
             messages: dropifyMessages
         });
-
 
         file.on("dropify.afterClear", function(event, element) {
             var elementID = element.element.id;
@@ -1324,6 +1347,7 @@ $addProductPermission = user()->permission('add_product');
 
             calculateTotal();
         });
+
         $('#saveInvoiceForm').on('change', '.type, #discount_type, #calculate_tax', function() {
             var quantity = $(this).closest('.item-row').find('.quantity').val();
             var perItemCost = $(this).closest('.item-row').find('.cost_per_item').val();
@@ -1415,8 +1439,7 @@ $addProductPermission = user()->permission('add_product');
         }
     });
 
-    $('#payment_gateway_id').on('change', function()
-    {
+    $('#payment_gateway_id').on('change', function(){
         let val = $(this).val();
 
         if (val == 'Offline'){

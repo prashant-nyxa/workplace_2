@@ -2,19 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Form;
 use DateTimeZone;
-use Carbon\Carbon;
 use App\Helper\Reply;
 use App\Models\Company;
 use App\Models\Session;
 use App\Models\Currency;
-use Illuminate\Http\Request;
 use App\Models\GlobalSetting;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Artisan;
-use App\Http\Requests\Admin\App\UpdateGoogleMapSetting;
 use App\Http\Requests\Admin\App\UpdateAppSetting;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Symfony\Component\Console\Exception\CommandNotFoundException;
@@ -160,6 +156,7 @@ class AppSettingController extends AccountBaseController
         $globalSetting = GlobalSetting::first();
         $globalSetting->allowed_file_types = !empty($fileTypeArray) ? implode(',', $fileTypeArray) : '';
         $globalSetting->allowed_file_size = $request->allowed_file_size;
+        $globalSetting->allow_max_no_of_files = $request->allow_max_no_of_files;
         $globalSetting->save();
     }
 

@@ -111,13 +111,10 @@
                         <x-forms.text :fieldLabel="__('messages.selectMultipleDates')" fieldName="multi_date" fieldId="multi_date" :fieldPlaceholder="__('messages.selectMultipleDates')"
                             :fieldValue="now(company()->timezone)->translatedFormat(company()->date_format)" />
                     </div>
-
-                    <div class="col-lg-4 col-md-6 date-range-days mt-5"></div>
-
-                    <div class="col-lg-2 col-md-6 mt-5">
+                    <div class="col-lg-4 col-md-6 date-range-days mt-5">
                         <p id="users" class="mt-2 badge badge-secondary"></p>
-                    </div>
 
+                    </div>
                     <div class="col-md-12">
                         <div class="form-group my-3">
                             <x-forms.textarea class="mr-0 mr-lg-2 mr-md-2" :fieldLabel="__('modules.leaves.reason')" fieldName="reason"
@@ -165,11 +162,11 @@
             },
             paramName: "file",
             maxFilesize: DROPZONE_MAX_FILESIZE,
-            maxFiles: 10,
+            maxFiles: DROPZONE_MAX_FILES,
             autoProcessQueue: false,
             uploadMultiple: true,
             addRemoveLinks: true,
-            parallelUploads: 10,
+            parallelUploads: DROPZONE_MAX_FILES,
             acceptedFiles: DROPZONE_FILE_ALLOW,
             init: function() {
                 myDropzone = this;
@@ -182,13 +179,36 @@
         myDropzone.on('uploadprogress', function() {
             $.easyBlockUI();
         });
-        myDropzone.on('completemultiple', function() {
+        myDropzone.on('queuecomplete', function() {
             var redirect_url = $('#redirect_url').val();
             if (redirect_url != '') {
                 window.location.href = decodeURIComponent(redirect_url);
             }
             window.location.href = "{{ route('leaves.index') }}"
         });
+        myDropzone.on('removedfile', function () {
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).removeClass("has-error");
+            $(label).removeClass("is-invalid");
+        });
+        myDropzone.on('error', function (file, message) {
+            myDropzone.removeFile(file);
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).find(".help-block").remove();
+            var helpBlockContainer = $(grp);
+
+            if (helpBlockContainer.length == 0) {
+                helpBlockContainer = $(grp);
+            }
+
+            helpBlockContainer.append('<div class="help-block invalid-feedback">' + message + '</div>');
+            $(grp).addClass("has-error");
+            $(label).addClass("is-invalid");
+
+        });
+
 
         getDate();
         const dp1 = datepicker('#single_date', {

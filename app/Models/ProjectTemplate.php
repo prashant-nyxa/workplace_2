@@ -89,7 +89,7 @@ class ProjectTemplate extends BaseModel
     public function checkProjectUser()
     {
         $project = ProjectTemplateMember::where('project_template_id', $this->id)
-            ->where('user_id', auth()->user()->id)
+            ->where('user_id', user()->id)
             ->count();
 
         if ($project > 0) {
@@ -106,7 +106,7 @@ class ProjectTemplate extends BaseModel
     public function checkProjectClient()
     {
         $project = ProjectTemplateMember::where('id', $this->id)
-            ->where('client_id', auth()->user()->id)
+            ->where('client_id', user()->id)
             ->count();
 
         if ($project > 0) {

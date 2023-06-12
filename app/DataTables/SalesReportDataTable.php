@@ -81,6 +81,10 @@ class SalesReportDataTable extends BaseDataTable
 
         });
 
+        $datatable->addColumn('amount_paid', function($row) {
+            return currency_format($row->amountPaid(), $row->currency_id);
+        });
+
         foreach($taxes as $taxName){
             $taxList = array();
             $discount = 0;
@@ -146,9 +150,16 @@ class SalesReportDataTable extends BaseDataTable
             ->setRowId(function ($row) {
                 return 'row-' . $row->id;
             });
-
         $rawColumns = $taxes->pluck('tax_name')->toArray();
         $rawColumns[] = array_push($rawColumns, 'client_name', 'paid_on');
+        $datatable->orderColumn('client_name', 'client_id $1');
+        $datatable->orderColumn('paid_on', 'paid_on $1');
+        $datatable->orderColumn('bank_account', 'paid_on $1');
+        $datatable->orderColumn('invoice_value', 'total $1');
+        $datatable->orderColumn('amount_paid', 'total $1');
+        $datatable->orderColumn('taxable_value', 'total $1');
+        $datatable->orderColumn('discount', 'total $1');
+        $datatable->orderColumn('invoice_number', 'custom_invoice_number $1');
         $datatable->rawColumns($rawColumns)->make(true);
         return $datatable;
     }
@@ -243,6 +254,7 @@ class SalesReportDataTable extends BaseDataTable
         $newColumns[__('app.invoiceNumber')] = ['data' => 'invoice_number', 'name' => 'invoice_number', 'title' => __('app.invoiceNumber')];
         $newColumns[__('app.clientName')] = ['data' => 'client_name', 'name' => 'client_name', 'title' => __('app.clientName')];
         $newColumns[__('modules.invoices.invoiceValue')] = ['data' => 'invoice_value', 'name' => 'invoice_value', 'title' => __('modules.invoices.invoiceValue')];
+        $newColumns[__('modules.invoices.amountPaid')] = ['data' => 'amount_paid', 'name' => 'amount_paid', 'title' => __('modules.invoices.amountPaid')];
         $newColumns[__('modules.invoices.taxableValue')] = ['data' => 'taxable_value', 'name' => 'taxable_value', 'title' => __('modules.invoices.taxableValue')];
         $newColumns[__('modules.invoices.discount')] = ['data' => 'discount', 'name' => 'discount', 'title' => __('modules.invoices.discount')];
 

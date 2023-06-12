@@ -88,8 +88,6 @@ class EmployeeDetails extends BaseModel
 
     protected $table = 'employee_details';
 
-    protected $dates = ['joining_date', 'last_date', 'date_of_birth'];
-
     protected $casts = [
         'joining_date' => 'datetime',
         'last_date' => 'datetime',

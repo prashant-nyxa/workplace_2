@@ -708,7 +708,7 @@ class TimelogController extends AccountBaseController
         || ($editTimelogPermission == 'both' && (($timeLog->project && $timeLog->project->client_id == user()->id) || $timeLog->user_id == user()->id || $timeLog->added_by == user()->id))
         ));
 
-        $timeLogBreak = new ProjectTimeLogBreak();
+        $timeLogBreak = ProjectTimeLogBreak::where('project_time_log_id', $timeLog->id)->whereNull('end_time')->first() ?: new ProjectTimeLogBreak();
         $timeLogBreak->project_time_log_id = $timeLog->id;
         $timeLogBreak->start_time = now();
         $timeLogBreak->total_minutes = 0;

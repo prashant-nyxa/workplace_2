@@ -166,7 +166,7 @@ class ExpenseRecurring extends BaseModel
 
     public function getBillUrlAttribute()
     {
-        return ($this->bill) ? asset_url(Expense::FILE_PATH . '/' . $this->bill) : '';
+        return ($this->bill) ? asset_url_local_s3(Expense::FILE_PATH . '/' . $this->bill) : '';
     }
 
 }

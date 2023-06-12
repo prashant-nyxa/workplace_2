@@ -57,7 +57,10 @@
                         $dislikeUserList = implode(', ', $dislikeUsers);
                     }
                 @endphp
-                <div class="card-text f-14 text-dark-grey">{!! ucfirst($comment->comment) !!}
+                <div class="card-text f-14 text-dark-grey">
+                    <div class="card-text f-14 text-dark-grey text-justify ql-editor">
+                        {!! ucfirst($comment->comment) !!}
+                    </div>
                     <div id="emoji-{{$comment->id}}">
                         <button class="btn cursor-pointer comment-like mr-2 f-12 btn-sm" data-toggle="tooltip" data-comment-id="{{ $comment->id }}"
                             data-emoji="thumbs-up" @if($comment->like->count() != 0) data-original-title="{{ trans('modules.tasks.likeUser', [ 'user' => $likeUserList ]) }}" style="background-color: #f7f2f2;" @else data-original-title="@lang('modules.tasks.like')" @endif>

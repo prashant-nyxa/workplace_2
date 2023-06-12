@@ -187,11 +187,11 @@ $addProductSubCategoryPermission = user()->permission('manage_product_sub_catego
             },
             paramName: "file",
             maxFilesize: DROPZONE_MAX_FILESIZE,
-            maxFiles: 10,
+            maxFiles: DROPZONE_MAX_FILES,
             autoProcessQueue: false,
             uploadMultiple: true,
             addRemoveLinks: true,
-            parallelUploads: 10,
+            parallelUploads: DROPZONE_MAX_FILES,
             acceptedFiles: 'image/*',
             init: function() {
                 productDropzone = this;
@@ -269,8 +269,30 @@ $addProductSubCategoryPermission = user()->permission('manage_product_sub_catego
             $.easyBlockUI();
         });
 
-        productDropzone.on('completemultiple', function() {
+        productDropzone.on('queuecomplete', function() {
             window.location.href = '{{ route("products.index") }}';
+        });
+        productDropzone.on('removedfile', function () {
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).removeClass("has-error");
+            $(label).removeClass("is-invalid");
+        });
+        productDropzone.on('error', function (file, message) {
+            productDropzone.removeFile(file);
+            var grp = $('div#file-upload-dropzone').closest(".form-group");
+            var label = $('div#file-upload-box').siblings("label");
+            $(grp).find(".help-block").remove();
+            var helpBlockContainer = $(grp);
+
+            if (helpBlockContainer.length == 0) {
+                helpBlockContainer = $(grp);
+            }
+
+            helpBlockContainer.append('<div class="help-block invalid-feedback">' + message + '</div>');
+            $(grp).addClass("has-error");
+            $(label).addClass("is-invalid");
+
         });
 
         productDropzone.on('addedfile', function(file) {
@@ -304,11 +326,8 @@ $addProductSubCategoryPermission = user()->permission('manage_product_sub_catego
 
         // Create the mock file:
         mockFile.forEach(file => {
-            var path = "{{ asset_url('products/' . '/:file_name') }}";
-            path = path.replace(':file_name', file.hashname);
-
             productDropzone.emit('addedfile', file);
-            productDropzone.emit('thumbnail', file, path);
+            productDropzone.emit('thumbnail', file, file.file_url);
             productDropzone.files.push(file);
             productDropzone.emit("complete", file);
         });

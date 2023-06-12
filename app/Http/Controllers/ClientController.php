@@ -159,11 +159,11 @@ class ClientController extends AccountBaseController
         }
 
         if ($request->hasFile('image')) {
-            $data['image'] = Files::upload($request->image, 'avatar', 300);
+            $data['image'] = Files::uploadLocalOrS3($request->image, 'avatar', 300);
         }
 
         if ($request->hasFile('company_logo')) {
-            $data['company_logo'] = Files::upload($request->company_logo, 'client-logo', 300);
+            $data['company_logo'] = Files::uploadLocalOrS3($request->company_logo, 'client-logo', 300);
         }
 
         $user = User::create($data);
@@ -225,7 +225,10 @@ class ClientController extends AccountBaseController
         }
 
         if ($request->has('ajax_create')) {
+            $projects = Project::all();
             $teams = User::allClients();
+            $options = BaseModel::options($projects, null, 'project_name');
+
             $teamData = '';
 
             foreach ($teams as $team) {
@@ -249,7 +252,7 @@ class ClientController extends AccountBaseController
                 $teamData .= '</option>';
             }
 
-            return Reply::successWithData(__('messages.recordSaved'), ['teamData' => $teamData, 'redirectUrl' => $redirectUrl]);
+            return Reply::successWithData(__('messages.recordSaved'), ['teamData' => $teamData, 'project' => $options, 'redirectUrl' => $redirectUrl]);
         }
 
         return Reply::successWithData(__('messages.recordSaved'), ['redirectUrl' => $redirectUrl]);
@@ -336,7 +339,7 @@ class ClientController extends AccountBaseController
         if ($request->hasFile('image')) {
 
             Files::deleteFile($user->image, 'avatar');
-            $data['image'] = Files::upload($request->image, 'avatar', 300);
+            $data['image'] = Files::uploadLocalOrS3($request->image, 'avatar', 300);
         }
 
 
@@ -351,7 +354,7 @@ class ClientController extends AccountBaseController
 
             if ($request->hasFile('company_logo')) {
                 Files::deleteFile($user->clientDetails->company_logo, 'client-logo');
-                $fields['company_logo'] = Files::upload($request->company_logo, 'client-logo', 300);
+                $fields['company_logo'] = Files::uploadLocalOrS3($request->company_logo, 'client-logo', 300);
             }
 
             $user->clientDetails->fill($fields);
@@ -882,6 +885,62 @@ class ClientController extends AccountBaseController
         $deleteClient = (__('messages.clientFinanceCount', ['projectCount' => $counts->projects_count, 'invoiceCount' => $counts->invoices_count, 'estimateCount' => $counts->estimates_count, 'paymentCount' => $payments, 'project' => $projectName , 'invoice' => $invoiceName , 'estimate' => $estimateName , 'payment' => $paymentName ]));
 
         return Reply::dataOnly(['status' => 'success', 'deleteClient' => $deleteClient ]);
+    }
+
+    public function clientDetails(Request $request)
+    {
+        $teamData = '';
+
+        if ($request->id == 0) {
+            $clients = User::allClients();
+
+            foreach ($clients as $client) {
+
+                $teamData .= '<option data-content="';
+
+                $teamData .= '<div class=\'media align-items-center mw-250\'>';
+
+                $teamData .= '<div class=\'position-relative\'><img src='.$client->image_url.' class=\'mr-2 taskEmployeeImg rounded-circle\'></div>';
+                $teamData .= '<div class=\'media-body\'>';
+                $teamData .= '<h5 class=\'mb-0 f-13\'>'.ucfirst($client->name).'</h5>';
+                $teamData .= '<p class=\'my-0 f-11 text-dark-grey\'>'.$client->email.'</p>';
+
+                $teamData .= (!is_null($client->clientDetails->company_name)) ? '<p class=\'my-0 f-11 text-dark-grey\'>'. $client->clientDetails->company_name .'</p>' : '';
+                $teamData .= '</div>';
+                $teamData .= '</div>"';
+
+                $teamData .= 'value="' . $client->id . '"> ' . mb_ucwords($client->name) . '';
+
+                $teamData .= '</option>';
+
+            }
+        } else {
+
+            $project = Project::with('client')->findOrFail($request->id);
+
+            if($project->client != null) {
+
+                $teamData .= '<option data-content="';
+
+                $teamData .= '<div class=\'media align-items-center mw-250\'>';
+
+                $teamData .= '<div class=\'position-relative\'><img src='.$project->client->image_url.' class=\'mr-2 taskEmployeeImg rounded-circle\'></div>';
+                $teamData .= '<div class=\'media-body\'>';
+                $teamData .= '<h5 class=\'mb-0 f-13\'>'.ucfirst($project->client->name).'</h5>';
+                $teamData .= '<p class=\'my-0 f-11 text-dark-grey\'>'.$project->client->email.'</p>';
+
+                $teamData .= (!is_null($project->client->company->company_name)) ? '<p class=\'my-0 f-11 text-dark-grey\'>'. $project->client->company->company_name .'</p>' : '';
+                $teamData .= '</div>';
+                $teamData .= '</div>"';
+
+                $teamData .= 'value="' . $project->client->id . '"> ' . mb_ucwords($project->client->name) . '';
+
+                $teamData .= '</option>';
+            }
+
+        }
+
+             return Reply::dataOnly(['teamData' => $teamData]);
     }
 
 }

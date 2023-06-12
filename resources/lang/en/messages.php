@@ -2,6 +2,7 @@
 
 return array(
     'fetchChat' => 'Fetching chat detail.',
+    'enterText' => 'Enter Text Here',
     'confirm' => 'Confirm',
     'projectCodeRequired' => 'Project short code field is required.',
     'changeLeaveStatusConfirmation' => 'Do you really want to change leave status.',
@@ -46,6 +47,7 @@ return array(
     'projectRevertSuccessfully' => 'Project reverted successfully.',
     'noMemberAddedToProject' => 'No member added to this project.',
     'ticketReplySuccess' => 'Reply sent successfully.',
+    'ticketCreateSuccess' => 'Ticket created successfully.',
     'timeLogAdded' => 'Time logged successfully.',
     'timelogAlreadyExist' => 'Time-log already exist for this user.',
     'noConversation' => 'No conversation found.',
@@ -269,8 +271,8 @@ return array(
     'viewKey' => 'Click Here to View Key',
     'testMailSentSuccessfully' => 'Test mail sent successfully',
     'fileUploaded' => 'File uploaded successfully. Click view file to view the uploaded file',
-    'filesMoveToAwsSuccessfully' => 'Files successfully moved to AWS S3',
-    'allFilesMovedtoAws' => 'All Files are already moved to AWS S3',
+    'filesMoveToCloudSuccessfully' => 'Files successfully moved to cloud storage.',
+    'allFilesMovedToCloud' => 'All Files are already moved to cloud storage.',
     'primaryColorRequired' => 'Primary color is required.',
     'settingModuleCannotBeDisabled' => 'Setting  module cannot be disabled.',
     'paymentSuccessful' => 'Payment Successful.',
@@ -449,5 +451,6 @@ return array(
         'monthlyLimit' => 'The maximum number of leaves of this type an employee can take per month.',
         'paidStatus' => 'This leave type will be paid or unpaid for all the employees'
     ),
-    'unitDeleteError' => 'You cannot delete this unit as it is associated with finance and product items. Dissociate the unit from all items and try again.'
+    'unitDeleteError' => 'You cannot delete this unit as it is associated with finance and product items. Dissociate the unit from all items and try again.',
+    'noTicketChannelAdded' => 'No Ticket Channel Added',
 );

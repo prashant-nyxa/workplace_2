@@ -4,15 +4,11 @@ namespace App\Observers;
 
 use App\Models\User;
 use App\Models\Project;
-use Illuminate\Support\Str;
 use App\Models\Notification;
-use App\Models\ProjectMember;
 use App\Events\NewProjectEvent;
 use App\Models\MentionUser;
 use App\Models\UniversalSearch;
 use Illuminate\Support\Facades\DB;
-use App\Models\ProjectStatusSetting;
-use Google\Service\Appengine\ProjectState;
 
 class ProjectObserver
 {
@@ -49,44 +45,40 @@ class ProjectObserver
         }
 
         if (!isRunningInConsoleOrSeeding()) {
-            $mention_ids = [];
-            $mention_description_members = [];
-            $unmention_ids = [];
+            $mentionIds = [];
+            $mentionDescriptionMembers = [];
+            $unmentionDescriptionMember = [];
+            $unmentionIds = [];
 
-            if (request()->mention_user_ids != null || request()->mention_user_ids != '' || request()->has('mention_user_ids')) {
+            if (request()->mention_user_ids != null && request()->mention_user_ids != '' && request()->has('mention_user_ids')) {
 
                 $project->mentionUser()->sync(request()->mention_user_ids);
-                $mention_ids = explode(',', request()->mention_user_ids);
-                $mention_description_members = User::whereIn('id', $mention_ids)->get();
+                $mentionIds = explode(',', request()->mention_user_ids);
+                $mentionDescriptionMembers = User::whereIn('id', $mentionIds)->get();
             }
 
             if (request()->user_id != null || request()->user_id != '' || request()->has('user_id')) {
-                $unmention_ids = array_diff(request()->user_id, $mention_ids);
-                $unmention_description_member = User::whereIn('id', $unmention_ids)->get();
+                $unmentionIds = array_diff(request()->user_id, $mentionIds);
+                $unmentionDescriptionMember = User::whereIn('id', $unmentionIds)->get();
 
             }
 
-            $unmention_description_member = [];
+            if ((request()->mention_user_ids) != null || request()->mention_user_ids != '' || $mentionIds != null && $mentionIds != '') {
 
-            if ((request()->mention_user_ids) != null || request()->mention_user_ids != '' || $mention_ids != null && $mention_ids != '') {
+                event(new NewProjectEvent($project, $mentionDescriptionMembers, 'ProjectMention'));
 
-                event(new NewProjectEvent($project, $mention_description_members, 'ProjectMention'));
-
-                if (request()->user_id != null || request()->user_id != '' || request()->has('user_id')) {
-
-
-                    if ($unmention_ids != null && $unmention_ids != '') {
-
-                        event(new NewProjectEvent($project, $unmention_description_member, 'NewProject'));
-
-                    }
-
+                if (
+                    (request()->user_id != null || request()->user_id != '' || request()->has('user_id'))
+                        && $unmentionIds != null
+                        && $unmentionIds != ''
+                        ) {
+                    event(new NewProjectEvent($project, $unmentionDescriptionMember, 'NewProject'));
                 }
             }
 
             // Send notification to client
             if (!empty(request()->client_id)) {
-                event(new NewProjectEvent($project, null, $project->client));
+                event(new NewProjectEvent($project, null, $project->client, 'NewProjectClient'));
             }
         }
     }
@@ -97,17 +89,22 @@ class ProjectObserver
             $project->projectMembers()->detach(request()->member_id);
         }
 
-        $mentioned_user = MentionUser::where('project_id', $project->id)->pluck('user_id');
-        $request_mention_ids = explode(',', request()->mention_user_ids);
+        $mentionedUser = MentionUser::where('project_id', $project->id)->pluck('user_id');
+        $requestMentionIds = explode(',', request()->mention_user_ids);
         $newMention = [];
-        $project->mentionUser()->sync(request()->mention_user_ids);
 
-        if ($request_mention_ids != null) {
-            foreach ($request_mention_ids as  $value) {
+        if(!request()->has('task_project_id')){
+            $project->mentionUser()->sync(request()->mention_user_ids);
 
-                if (($mentioned_user) != null) {
+        }
 
-                    if (!in_array($value, json_decode($mentioned_user))) {
+        if ($requestMentionIds != null) {
+
+            foreach ($requestMentionIds as $value) {
+
+                if (($mentionedUser) != null) {
+
+                    if (!in_array($value, json_decode($mentionedUser))) {
 
                         $newMention[] = $value;
                     }
@@ -120,10 +117,10 @@ class ProjectObserver
 
             }
 
-            $new_mention_members = User::whereIn('id', $newMention)->get();
+            $newMentionMembers = User::whereIn('id', $newMention)->get();
 
             if (!empty($newMention)) {
-                event(new NewProjectEvent($project, $new_mention_members, 'ProjectMention'));
+                event(new NewProjectEvent($project, $newMentionMembers, 'ProjectMention'));
 
             }
         }

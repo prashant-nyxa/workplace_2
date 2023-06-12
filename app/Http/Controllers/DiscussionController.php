@@ -26,9 +26,9 @@ class DiscussionController extends AccountBaseController
         $project = Project::findOrFail($this->projectId);
 
         $userData = [];
-        $users_data = $project->projectMembers;
+        $usersData = $project->projectMembers;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
 
             $url = route('employees.show', [$user->id]);
 
@@ -92,9 +92,9 @@ class DiscussionController extends AccountBaseController
         $project = Project::findOrFail($this->discussion->project_id);
 
         $userData = [];
-        $users_data = $project->projectMembers;
+        $usersData = $project->projectMembers;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
 
             $url = route('employees.show', [$user->id]);
 

@@ -53,6 +53,7 @@ class TaskController extends AccountBaseController
     public function index(TasksDataTable $dataTable)
     {
         $viewPermission = user()->permission('view_tasks');
+
         abort_403(!in_array($viewPermission, ['all', 'added', 'owned', 'both']));
 
         if (!request()->ajax()) {
@@ -249,7 +250,6 @@ class TaskController extends AccountBaseController
             }
         }
         else if (!is_null($this->task) && !is_null($this->task->project_id)) {
-
             if ($this->task->project->public) {
                 $this->employees = User::allEmployees(null, true, ($this->addPermission == 'all' ? 'all' : null));
             }
@@ -264,7 +264,6 @@ class TaskController extends AccountBaseController
 
             } else {
                 $this->employees = User::allEmployees(null, true, ($this->addPermission == 'all' ? 'all' : null));
-
             }
 
         }
@@ -277,9 +276,9 @@ class TaskController extends AccountBaseController
 
         $userData = [];
 
-        $users_data = $this->employees;
+        $usersData = $this->employees;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
 
             $url = route('employees.show', [$user->id]);
 
@@ -595,9 +594,9 @@ class TaskController extends AccountBaseController
 
         $userData = [];
 
-        $users_data = $this->employees;
+        $usersData = $this->employees;
 
-        foreach ($users_data as $user) {
+        foreach ($usersData as $user) {
 
             $url = route('employees.show', [$user->id]);
 
@@ -746,17 +745,18 @@ class TaskController extends AccountBaseController
             ->withCount('subtasks', 'files', 'comments', 'activeTimerAll')
             ->findOrFail($id)->withCustomFields();
 
+
+
         $this->taskUsers = $taskUsers = $this->task->users->pluck('id')->toArray();
 
         $taskuserData = [];
 
-        $users_data = $this->task->users;
+        $usersData = $this->task->users;
+        
+        foreach ($usersData as $user) {
 
-        foreach ($users_data as $user) {
-
-            $url = route('employees.show', [$user->id]);
-
-            $taskuserData[] = ['id' => $user->id, 'value' => $user->name, 'image' => $user->image_url, 'link' => $url];
+            $url = route('employees.show', [ $user->user_id ?? $user->id]);
+            $taskuserData[] = ['id' => $user->user_id ?? $user->id, 'value' => $user->user->name ?? $user->name, 'image' => $user->user->image_url ?? $user->image_url, 'link' => $url];
 
         }
 
@@ -774,12 +774,16 @@ class TaskController extends AccountBaseController
             || ($viewTaskPermission == 'owned' && in_array('client', user_roles()) && $this->task->project_id && $this->task->project->client_id == user()->id)
             || ($viewTaskPermission == 'both' && in_array('client', user_roles()) && $this->task->project_id && $this->task->project->client_id == user()->id)
             || ($this->viewUnassignedTasksPermission == 'all' && in_array('employee', user_roles()))
-            || ($this->task->project_id && $this->task->project->project_admin == user()->id ) || ((!is_null(($this->task->mentionTask))) && ($mentionUser) != user()->id)
+            || ($this->task->project_id && $this->task->project->project_admin == user()->id )
+            || ((!is_null($this->task->mentionTask)) && in_array(user()->id, $mentionUser))
             )
+
         );
 
         if (!$this->task->project_id || ($this->task->project_id && $this->task->project->project_admin != user()->id)) {
-            abort_403($this->viewUnassignedTasksPermission == 'none' && count($taskUsers) == 0);
+
+            abort_403($this->viewUnassignedTasksPermission == 'none' && count($taskUsers) == 0 && ((is_null($this->task->mentionTask)) && in_array(user()->id, $mentionUser)));
+
         }
 
         $this->pageTitle = __('app.task') . ' # ' . $this->task->task_short_code;

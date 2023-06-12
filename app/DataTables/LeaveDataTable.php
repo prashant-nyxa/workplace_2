@@ -91,6 +91,11 @@ class LeaveDataTable extends BaseDataTable
                 }
                 else{
                     $leaveStatus = '<i class="fa fa-circle mr-1 ' . $class . ' f-10"></i> ' . $status;
+
+                    if($row->manager_status_permission === 'pre-approve'){
+                        $leaveStatus .= '<div><span class="badge badge-success">'.__('modules.leaves.preApproved').'</span></div>';
+                    }
+
                 }
 
                 $leaveStatus .= ' </div>';
@@ -181,7 +186,7 @@ class LeaveDataTable extends BaseDataTable
                     }
                     elseif ($this->reportingPermission == 'pre-approve' && !$row->manager_status_permission) {
                         $actions .= '<a data-leave-id=' . $row->id . '
-                             data-leave-action="pre approved" data-user-id="' . $row->user_id . '" data-leave-type-id="' . $row->leave_type_id . '" class="dropdown-item leave-action-preapprove" href="javascript:;">
+                             data-leave-action="pre-approve" data-user-id="' . $row->user_id . '" data-leave-type-id="' . $row->leave_type_id . '" class="dropdown-item leave-action-preapprove" href="javascript:;">
                                <i class="fa fa-check mr-2"></i>
                                 ' . __('app.preApprove') . '
                         </a>';
@@ -356,7 +361,7 @@ class LeaveDataTable extends BaseDataTable
             '#' => ['data' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false, 'visible' => false, 'title' => '#'],
             __('app.id') => ['data' => 'id', 'name' => 'id', 'title' => __('app.id'), 'visible' => false],
             __('app.employee') => ['data' => 'employee', 'name' => 'user.name', 'exportable' => false, 'title' => __('app.employee')],
-            __('app.employee' . ' ') => ['data' => 'employee_name', 'name' => 'user.name', 'visible' => false, 'title' => __('app.employee')],
+            __('app.employee') . ' ' => ['data' => 'employee_name', 'name' => 'user.name', 'visible' => false, 'title' => __('app.employee')],
             __('app.leaveDate') => ['data' => 'leave_date', 'name' => 'leaves.leave_date', 'title' => __('app.leaveDate')],
             __('app.duration') => ['data' => 'duration', 'name' => 'duration', 'title' => __('app.duration')],
             __('app.leaveStatus') => ['data' => 'status', 'name' => 'leaves.status', 'title' => __('app.leaveStatus')],

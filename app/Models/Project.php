@@ -152,10 +152,11 @@ class Project extends BaseModel
     protected $casts = [
         'start_date' => 'datetime',
         'deadline' => 'datetime',
+        'created_at' => 'datetime',
     ];
 
     protected $guarded = ['id'];
-
+    protected $with = ['members'];
     protected $appends = ['isProjectAdmin'];
 
     const CUSTOM_FIELD_MODEL = 'App\Models\Project';
@@ -256,7 +257,7 @@ class Project extends BaseModel
     public function checkProjectUser()
     {
         return ProjectMember::where('project_id', $this->id)
-            ->where('user_id', auth()->user()->id)
+            ->where('user_id', user()->id)
             ->exists();
     }
 
@@ -266,7 +267,7 @@ class Project extends BaseModel
     public function checkProjectClient()
     {
         return Project::where('id', $this->id)
-            ->where('client_id', auth()->user()->id)
+            ->where('client_id', user()->id)
             ->exists();
 
     }
@@ -386,7 +387,7 @@ class Project extends BaseModel
 
     public function getIsProjectAdminAttribute()
     {
-        if (auth()->user() && $this->project_admin == auth()->user()->id) {
+        if (auth()->user() && $this->project_admin == user()->id) {
             return true;
         }
 
@@ -409,7 +410,7 @@ class Project extends BaseModel
         return $this->belongsToMany(User::class, 'mention_users')->withoutGlobalScope(ActiveScope::class)->using(MentionUser::class);
     }
 
-    public function mentionNote(): HasMany
+    public function mentionProject(): HasMany
     {
         return $this->hasMany(MentionUser::class, 'project_id');
     }

@@ -43,7 +43,7 @@ class ProfileController extends AccountBaseController
 
         if ($request->hasFile('image')) {
             Files::deleteFile($user->image, 'avatar');
-            $user->image = Files::upload($request->image, 'avatar', 300);
+            $user->image = Files::uploadLocalOrS3($request->image, 'avatar', 300);
         }
 
         if ($request->has('telegram_user_id')) {

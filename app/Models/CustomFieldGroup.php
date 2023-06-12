@@ -66,7 +66,8 @@ class CustomFieldGroup extends BaseModel
                     'data' => $customField->name,
                     'name' => $customField->name,
                     'title' => $customField->label,
-                    'visible' => $customField['visible']
+                    'visible' => $customField['visible'],
+                    'orderable' => false,
                 ]
             ];
 

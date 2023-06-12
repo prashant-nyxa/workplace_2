@@ -710,14 +710,6 @@ trait EmployeeDashboard
             }
         }
 
-        if ($this->attendanceSettings->radius_check == 'yes') {
-            $checkRadius = $this->isWithinRadius($request);
-
-            if (!$checkRadius) {
-                return Reply::error(__('messages.notAnValidLocation'));
-            }
-        }
-
         $attendance->clock_out_time = $now;
         $attendance->clock_out_ip = request()->ip();
         $attendance->save();
@@ -741,11 +733,12 @@ trait EmployeeDashboard
         $radius = attendance_setting()->radius;
         $currentLatitude = $request->currentLatitude;
         $currentLongitude = $request->currentLongitude;
+        $location = CompanyAddress::find($request->location);
 
-        $latFrom = deg2rad($this->company->latitude);
+        $latFrom = deg2rad($location->latitude);
         $latTo = deg2rad($currentLatitude);
 
-        $lonFrom = deg2rad($this->company->longitude);
+        $lonFrom = deg2rad($location->longitude);
         $lonTo = deg2rad($currentLongitude);
 
         $theta = $lonFrom - $lonTo;

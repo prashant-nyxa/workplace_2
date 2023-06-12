@@ -92,6 +92,6 @@
 
     @endif
     * {
-        font-family: {{ $font }}, DejaVu Sans, sans-serif;
+        font-family: DejaVu Sans, {{ $font }}, sans-serif;
     }
 </style>

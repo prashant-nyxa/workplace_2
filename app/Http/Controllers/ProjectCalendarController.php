@@ -131,7 +131,7 @@ class ProjectCalendarController extends AccountBaseController
                     'title' => $value->project_name,
                     'start' => $value->start_date->format('Y-m-d'),
                     'end' => (!is_null($value->deadline) ? $value->deadline->format('Y-m-d') : $value->start_date->format('Y-m-d')),
-                    'color' => $projectStatus->color
+                    'color' => isset($projectStatus->color) ? $projectStatus->color : '#00b5ff'
                 ];
             }
 

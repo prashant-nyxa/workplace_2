@@ -3,6 +3,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>@lang('app.order')</title>
+    @includeIf('invoices.pdf.invoice_pdf_css')
     <style>
         .clearfix:after {
             content: "";
@@ -22,7 +23,7 @@
             color: #555555;
             background: #FFFFFF;
             font-size: 13px;
-            font-family: Verdana, Arial, Helvetica, sans-serif;
+            /*font-family: Verdana, Arial, Helvetica, sans-serif;*/
         }
 
         h2 {

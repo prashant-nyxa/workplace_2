@@ -50,6 +50,7 @@ use App\Http\Controllers\OfflinePaymentSettingController;
 use App\Http\Controllers\PaymentGatewayCredentialController;
 use App\Http\Controllers\NotificationSettingController;
 use App\Http\Controllers\QuickbookSettingsController;
+use App\Http\Controllers\TaxSettingController;
 use App\Http\Controllers\UnitTypeController;
 use App\Http\Controllers\UpdateAppController;
 use Illuminate\Support\Facades\Route;
@@ -140,6 +141,9 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account/settings'], function 
 
     // Custom Fields Settings
     Route::resource('custom-fields', CustomFieldController::class);
+
+    // Tax Settings
+    Route::resource('taxes', TaxSettingController::class);
 
     // Message settings
     Route::resource('message-settings', MessageSettingController::class);

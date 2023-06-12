@@ -9,6 +9,7 @@ use App\Helper\Reply;
 use App\Http\Requests\Admin\Contract\StoreRequest;
 use App\Http\Requests\Admin\Contract\UpdateRequest;
 use App\Http\Requests\ClientContracts\SignRequest;
+use App\Models\BaseModel;
 use App\Models\Contract;
 use App\Models\ContractSign;
 use App\Models\ContractTemplate;
@@ -401,10 +402,11 @@ class ContractController extends AccountBaseController
             Files::createDirectoryIfNotExist('contract/sign');
 
             File::put(public_path() . '/' . Files::UPLOAD_FOLDER . '/contract/sign/' . $imageName, base64_decode($image));
+            Files::uploadLocalFile($imageName, 'contract/sign', $this->contract->company_id);
         }
         else {
             if ($request->hasFile('image')) {
-                $imageName = Files::upload($request->image, 'contract/sign', 300);
+                $imageName = Files::uploadLocalOrS3($request->image, 'contract/sign', 300);
             }
         }
 
@@ -430,10 +432,11 @@ class ContractController extends AccountBaseController
             Files::createDirectoryIfNotExist('contract/sign');
 
             File::put(public_path() . '/' . Files::UPLOAD_FOLDER . '/contract/sign/' . $imageName, base64_decode($image));
+            Files::uploadLocalFile($imageName, 'contract/sign', $this->contract->company_id);
         }
         else {
             if ($request->hasFile('image')) {
-                $imageName = Files::upload($request->image, 'contract/sign', 300);
+                $imageName = Files::uploadLocalOrS3($request->image, 'contract/sign', 300);
             }
         }
 
@@ -450,6 +453,21 @@ class ContractController extends AccountBaseController
     {
         $this->contract = Contract::find($id);
         return view('contracts.companysign.sign', $this->data);
+    }
+
+    public function projectDetail($id)
+    {
+        if ($id != 0) {
+            $projects = Project::where('client_id', $id)->get();
+
+        }
+        else {
+            $projects = Project::all();
+        }
+        
+        $options = BaseModel::options($projects, null, 'project_name');
+
+        return Reply::dataOnly(['status' => 'success', 'data' => $options]);
     }
 
 }

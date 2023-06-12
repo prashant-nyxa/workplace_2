@@ -218,9 +218,7 @@ class OrderController extends AccountBaseController
         $order->save();
 
         if ($order->show_shipping_address == 'yes') {
-            /**
-         * @phpstan-ignore-next-line
-*/
+            /** @phpstan-ignore-next-line */
             $client = $order->clientdetails;
             $client->shipping_address = $request->shipping_address;
             $client->saveQuietly();
@@ -262,9 +260,7 @@ class OrderController extends AccountBaseController
                 $this->item->price = floor($this->item->total_amount * $exchangeRate->exchange_rate);
 
             } else {
-                /**
- * @phpstan-ignore-next-line
-*/
+                /** @phpstan-ignore-next-line */
                 $this->item->price = $this->item->price * $exchangeRate->exchange_rate;
             }
         } else {
@@ -408,9 +404,7 @@ class OrderController extends AccountBaseController
 
         if ($request->has('shipping_address')) {
             if ($order->client_id != null && $order->client_id != '') {
-                /**
- * @phpstan-ignore-next-line
-*/
+                /** @phpstan-ignore-next-line */
                 $client = $order->clientdetails;
             }
 
@@ -439,13 +433,9 @@ class OrderController extends AccountBaseController
 
         $this->discount = 0;
 
-        /**
- * @phpstan-ignore-next-line
-*/
+        /** @phpstan-ignore-next-line */
         if ($this->order->discount > 0) {
-            /**
- * @phpstan-ignore-next-line
-*/
+            /** @phpstan-ignore-next-line */
             if ($this->order->discount_type == 'percent') {
                 $this->discount = (($this->order->discount / 100) * $this->order->sub_total);
             }
@@ -456,17 +446,13 @@ class OrderController extends AccountBaseController
 
         $taxList = array();
 
-        /**
- * @phpstan-ignore-next-line
-*/
+        /** @phpstan-ignore-next-line */
         $items = OrderItems::whereNotNull('taxes')
             ->where('order_id', $this->order->id)
             ->get();
 
         foreach ($items as $item) {
-            /**
- * @phpstan-ignore-next-line
-*/
+            /** @phpstan-ignore-next-line */
             if (isset($this->order) && $this->order->discount > 0 && $this->order->discount_type == 'percent') {
                 $item->amount = $item->amount - (($this->order->discount / 100) * $item->amount);
             }
@@ -532,9 +518,7 @@ class OrderController extends AccountBaseController
         $client = null;
 
         if (isset($this->order) && !is_null($this->order->client_id)) {
-            /**
- * @phpstan-ignore-next-line
-*/
+            /** @phpstan-ignore-next-line */
             $client = $this->order->client;
         }
 
@@ -560,9 +544,7 @@ class OrderController extends AccountBaseController
             $intent = \Stripe\PaymentIntent::create(
                 [
                 'amount' => $totalAmount * 100,
-                /**
-                * @phpstan-ignore-next-line
-                */
+                /** @phpstan-ignore-next-line */
                 'currency' => $this->order->currency->currency_code,
                 'customer' => $customer->id,
                 'setup_future_usage' => 'off_session',
@@ -680,9 +662,7 @@ class OrderController extends AccountBaseController
 
         /* Step3 - make payment of recently created invoice_id */
         $payment = new Payment();
-        /**
- * @phpstan-ignore-next-line
-*/
+        /** @phpstan-ignore-next-line */
         $payment->invoice_id = $invoice->id;
         $payment->order_id = $orderId;
         $payment->currency_id = $order->currency_id;
@@ -693,7 +673,7 @@ class OrderController extends AccountBaseController
         $payment->status = 'complete';
         $payment->save();
 
-        return Reply::success(__('Order successful'));
+        return Reply::success(__('app.order_success'));
     }
 
     public function changeStatus(Request $request)
@@ -705,9 +685,7 @@ class OrderController extends AccountBaseController
             $this->makePayment($order->total, $invoice, 'complete');
         }
 
-        /**
- * @phpstan-ignore-next-line
-*/
+        /** @phpstan-ignore-next-line */
         if ($request->status == 'refunded' && $order->invoice && !$order->invoice->credit_note && $order->status == 'completed') {
             $this->createCreditNote($order->invoice);
         }
@@ -721,9 +699,7 @@ class OrderController extends AccountBaseController
     public function makeOrderInvoice($order)
     {
         if ($order->invoice) {
-            /**
- * @phpstan-ignore-next-line
-*/
+            /** @phpstan-ignore-next-line */
             $order->invoice->status = 'paid';
             $order->push();
 

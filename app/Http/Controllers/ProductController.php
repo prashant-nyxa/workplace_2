@@ -212,6 +212,7 @@ class ProductController extends AccountBaseController
                 $image['id'] = $file->id;
                 $image['name'] = $file->filename;
                 $image['hashname'] = $file->hashname;
+                $image['file_url'] = $file->file_url;
                 $image['size'] = $file->size;
                 $images[] = $image;
             }
@@ -437,6 +438,19 @@ class ProductController extends AccountBaseController
         $this->view = 'products.ajax.cart';
 
         return view('products.create', $this->data);
+    }
+
+    public function allProductOption()
+    {
+        $products = Product::all();
+
+        $option = '';
+
+        foreach ($products as $item) {
+            $option .= '<option data-content="' . $item->name . '" value="' . $item->id . '"> ' . $item->name . '</option>';
+        }
+
+        return Reply::dataOnly(['products' => $option]);
     }
 
 }

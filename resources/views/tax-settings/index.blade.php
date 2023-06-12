@@ -21,7 +21,7 @@
 
                         <div class="col-md-12 mb-2">
                             <x-forms.button-primary icon="plus" id="add-tax" class="type-btn mb-2 actionBtn">
-                                @lang('modules.credit-notes.addTtax')
+                                @lang('modules.credit-notes.addTax')
                             </x-forms.button-primary>
                         </div>
 

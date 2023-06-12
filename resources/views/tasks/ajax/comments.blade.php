@@ -126,7 +126,11 @@
                                 $dislikeUserList = implode(', ', $dislikeUsers);
                             }
                         @endphp
-                        <div class="card-text f-14 text-dark-grey">{!! ucfirst($comment->comment) !!}
+                        <div class="card-text f-14 text-dark-grey ">
+                            <div class="card-text f-14 text-dark-grey text-justify ql-editor">
+                                {!! ucfirst($comment->comment) !!}
+
+                            </div>
                             <div id="emoji-{{$comment->id}}">
                                 <button class="btn cursor-pointer comment-like mr-2 f-12 btn-sm" data-comment-id="{{ $comment->id }}" data-toggle="tooltip"
                                     data-emoji="thumbs-up" @if($comment->like->count() != 0) data-original-title="{{ trans('modules.tasks.likeUser', [ 'user' => $likeUserList ]) }}" style="background-color: #f7f2f2;" @else data-original-title="@lang('modules.tasks.like')" @endif>
@@ -168,6 +172,15 @@
         $('#add-comment').closest('.row').removeClass('d-none');
 
     });
+        //quill mention
+
+        var userValues = @json($taskuserData);
+
+        $(document).ready(function() {
+            if (add_task_comments == "all" || add_task_comments == "added") {
+                quillMention(userValues, '#task-comment');
+            }
+        });
 
 
         $('#submit-comment').click(function() {
@@ -205,14 +218,5 @@
             });
         });
 
-    //quill mention
-
-    var userValues = @json($taskuserData);
-
-    $(document).ready(function() {
-        if (add_task_comments == "all" || add_task_comments == "added") {
-            quillMention(userValues, '#task-comment');
-        }
-    });
 
   </script>

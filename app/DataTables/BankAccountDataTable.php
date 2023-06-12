@@ -139,6 +139,10 @@ class BankAccountDataTable extends BaseDataTable
             ->editColumn('bank_balance', function ($row) {
                 return currency_format($row->bank_balance, $row->currencyId);
             })
+            ->addColumn('bank_balance_export', function ($row) {
+                return $row->bank_balance;
+            })
+
             ->editColumn('id', function ($row) {
                 return $row->id;
             })
@@ -240,7 +244,8 @@ class BankAccountDataTable extends BaseDataTable
             __('modules.bankaccount.accountType') => ['data' => 'account_type', 'name' => 'account_type', 'title' => __('modules.bankaccount.accountType')],
             __('modules.bankaccount.type') => ['data' => 'type', 'name' => 'type', 'title' => __('modules.bankaccount.type')],
             __('app.currency') => ['data' => 'currency', 'name' => 'currency', 'title' => __('app.currency')],
-            __('modules.bankaccount.bankBalance') => ['data' => 'bank_balance', 'name' => 'bank_balance', 'title' => __('modules.bankaccount.bankBalance')],
+            __('modules.bankaccount.bankBalance') => ['data' => 'bank_balance', 'name' => 'bank_balance', 'title' => __('modules.bankaccount.bankBalance'), 'exportable' => false],
+            __('modules.bankaccount.bankBalance') . 'export'  => ['data' => 'bank_balance_export', 'name' => 'bank_balance', 'title' => __('modules.bankaccount.bankBalance'), 'visible' => false],
             __('app.status') => ['data' => 'status', 'name' => 'status', 'title' => __('app.status'), 'exportable' => false],
             __('modules.bankaccount.accountStatus') => ['data' => 'account_status', 'name' => 'status', 'title' => __('modules.bankaccount.accountStatus'), 'visible' => false],
             Column::computed('action', __('app.action'))

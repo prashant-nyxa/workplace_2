@@ -61,8 +61,7 @@ class Passport extends Model
 
     public function getImageUrlAttribute()
     {
-        // return asset_url_local_s3('passport/' . $this->file);
-        return asset_url(Passport::FILE_PATH . '/'  . $this->file);
+        return asset_url_local_s3(Passport::FILE_PATH . '/'  . $this->file);
     }
 
     public function country(): HasOne

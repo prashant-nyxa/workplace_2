@@ -294,18 +294,23 @@ class TicketController extends AccountBaseController
 
         $diffAgent = array_diff($agentGroupData, $ticketData);
 
-        if(is_null(request()->agent_id)) {
-            if(!empty($diffAgent)){
+        if (is_null(request()->agent_id)) {
+
+            if (!empty($diffAgent)) {
                 $ticket->agent_id = current($diffAgent);
-            }
-            else {
+
+            } else {
+                $agentDuplicateCount = 0;
                 $agentDuplicateCount = array_count_values($ticketData);
-                $minVal = min($agentDuplicateCount);
-                $agent_id = array_search($minVal, $agentDuplicateCount);
-                $ticket->agent_id = $agent_id;
+
+                if($agentDuplicateCount > 0){  /** @phpstan-ignore-line */
+                    $minVal = min($agentDuplicateCount);
+                    $agentId = array_search($minVal, $agentDuplicateCount);
+                    $ticket->agent_id = $agentId;
+                }
+
             }
-        }
-        else {
+        } else {
             $ticket->agent_id = request()->agent_id;
         }
 
@@ -428,6 +433,8 @@ class TicketController extends AccountBaseController
         $groups = $groups->where('id', $id)->first();
         $ticketNumber = request()->ticketNumber;
         $ticket = Ticket::where('ticket_number', $ticketNumber)->first();
+        $groupData = [];
+        $userData = [];
 
         if (isset($groups) && count($groups->enabledAgents) > 0)
         {
@@ -437,6 +444,9 @@ class TicketController extends AccountBaseController
             {
                     $selected = (!is_null($ticket) && $agent->user->id == $ticket->agent_id) ? true : false;
 
+                    $url = route('employees.show', [$agent->user->id]);
+                    $userData[] = ['id' => $agent->user->id, 'value' => $agent->user->name, 'image' => $agent->user->image_url, 'link' => $url];
+
                 $data[] = view('components.user-option', [
                     'user' => $agent->user,
                     'agent' => false,
@@ -445,13 +455,14 @@ class TicketController extends AccountBaseController
                 ])->render();
             }
 
+            $groupData = $userData;
         }
         else
         {
             $data = '<option value="">--</option>';
         }
 
-        return Reply::dataOnly(['data' => $data ]);
+        return Reply::dataOnly(['data' => $data , 'groupData' => $groupData]);
 
 
     }

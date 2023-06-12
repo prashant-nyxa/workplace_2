@@ -13,6 +13,7 @@
 */
 
 use App\Helper\Files;
+use App\Http\Controllers\FileController;
 use App\Models\Company;
 use App\Models\Currency;
 use App\Models\CurrencyFormatSetting;
@@ -376,9 +377,15 @@ if (!function_exists('isRunningInConsoleOrSeeding')) {
 if (!function_exists('asset_url_local_s3')) {
 
     // @codingStandardsIgnoreLine
-    function asset_url_local_s3($path)
+    function asset_url_local_s3($path, $appRoute = false, $type = 'file')
     {
         if (in_array(config('filesystems.default'), StorageSetting::S3_COMPATIBLE_STORAGE)) {
+            if ($appRoute) {
+                $filePath = FileController::encryptDecrypt($path);
+
+                return route('file.getFile', ['type' => $type, 'path' => $filePath]);
+            }
+
             return Storage::disk(config('filesystems.default'))->temporaryUrl($path, now()->addMinutes(StorageSetting::HASH_TEMP_FILE_TIME));
         }
 

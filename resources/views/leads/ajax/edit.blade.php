@@ -163,7 +163,7 @@ $addProductPermission = user()->permission('add_product');
                             <x-forms.label fieldId="selectProduct" :fieldLabel="__('app.menu.products')" >
                             </x-forms.label>
                             <x-forms.input-group>
-                                <select class="form-control select-picker" data-live-search="true" data-size="8"  name="product_id[]" multiple>
+                                <select class="form-control select-picker" data-live-search="true" data-size="8"  name="product_id[]" multiple  id="add-products" title="{{ __('app.menu.selectProduct') }}">
                                     @foreach ($products as $item)
                                         <option @if(in_array($item->id, $productIds)) selected @endif data-content="{{ $item->name }}" value="{{ $item->id }}">
                                             {{ $item->name }}</option>
@@ -171,7 +171,7 @@ $addProductPermission = user()->permission('add_product');
                                 </select>
                                 @if ($addProductPermission == 'all' || $addProductPermission == 'added')
                                     <x-slot name="append">
-                                        <a href="{{ route('products.create') }}" data-redirect-url="{{ url()->full() }}"
+                                        <a href="{{ route('products.create') }}" data-redirect-url="no"
                                             class="btn btn-outline-secondary border-grey openRightModal"
                                             data-toggle="tooltip" data-original-title="{{ __('app.add').' '.__('modules.dashboard.newproduct') }}">@lang('app.add')</a>
                                     </x-slot>
