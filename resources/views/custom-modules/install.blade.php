@@ -117,7 +117,8 @@
             const myDrop = new Dropzone("#file-upload-dropzone", {
                 url: uploadFile,
                 acceptedFiles: 'application/zip, application/x-zip-compressed, application/x-compressed, multipart/x-zip',
-                addRemoveLinks: true
+                addRemoveLinks: true,
+                dictDefaultMessage: "@lang('app.dropFileToUpload')",
             });
             myDrop.on("complete", function (file) {
                 if (myDrop.getRejectedFiles().length == 0) {

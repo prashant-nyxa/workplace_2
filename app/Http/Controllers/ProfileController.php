@@ -18,7 +18,6 @@ class ProfileController extends AccountBaseController
     public function update(UpdateProfile $request, $id)
     {
         // For profile image to be uploaded locally
-        config(['filesystems.default' => 'local']);
         $user = User::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
         $user->name = $request->name;
         $user->email = $request->email;

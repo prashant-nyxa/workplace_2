@@ -117,7 +117,7 @@ class Files
             $newName = self::fileStore($uploadedFile, $dir);
 
             // We have given 2 options of upload for now s3 and local
-            Storage::disk(config('filesystems.default'))->putFileAs($dir, $uploadedFile, $newName);
+            Storage::disk(config('filesystems.default'))->putFileAs($dir, $uploadedFile, $newName, ['directory_visibility' => 'public', 'visibility' => 'public']);
 
             // Upload files to aws s3 or digitalocean or wasabi or minio
             Storage::disk(config('filesystems.default'))->missing($dir . '/' . $newName);

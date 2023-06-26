@@ -15,8 +15,13 @@ return new class extends Migration
      */
     public function up(): void
     {
+
         Schema::table('user_taskboard_settings', function (Blueprint $table) {
-            $table->dropForeign(['board_column_id']);
+            $foreignKeys = $this->listTableForeignKeys('user_taskboard_settings');
+
+            if (in_array('user_taskboard_settings_board_column_id_foreign', $foreignKeys)) {
+                $table->dropForeign(['board_column_id']);
+            }
             $table->foreign('board_column_id')->references('id')->on('taskboard_columns')->onDelete('cascade')->onUpdate('cascade');
         });
 
@@ -38,6 +43,15 @@ return new class extends Migration
     public function down(): void
     {
         //
+    }
+
+    public function listTableForeignKeys($table)
+    {
+        $conn = Schema::getConnection()->getDoctrineSchemaManager();
+
+        return array_map(function ($key) {
+            return $key->getName();
+        }, $conn->listTableForeignKeys($table));
     }
 
 };

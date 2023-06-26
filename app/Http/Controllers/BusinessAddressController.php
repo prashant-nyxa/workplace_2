@@ -74,6 +74,8 @@ class BusinessAddressController extends AccountBaseController
         $companyAddress->is_default = 1;
         $companyAddress->save();
 
+        session()->forget(['default_address', 'company']);
+
         return Reply::success(__('messages.recordSaved'));
     }
 

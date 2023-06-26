@@ -15,7 +15,7 @@
                     <div class="col-lg-12">
                         <div class="form-group my-3">
                             <label class="f-14 text-dark-grey mb-12 w-100"
-                                   for="usr">Choose Google Recaptcha Version</label>
+                                   for="usr">@lang('modules.accountSettings.chooseGoogleRecaptcha')</label>
                             <div class="d-flex">
                                 <x-forms.radio fieldId="send_reminder_admin" fieldLabel="V2"
                                                fieldName="version" fieldValue="v2"
@@ -35,7 +35,7 @@
                             <div class="col-lg-5">
                                 <x-forms.text class="mr-0 mr-lg-2 mr-md-2"
                                               fieldLabel="Google Recaptcha V2 Key"
-                                              fieldPlaceholder="e.g. 6LeL_s8ZAAAAAMVC2clQdxxxXXXxxxxxXXX"
+                                              fieldPlaceholder="__('placeholders.recaptchaV2')"
                                               fieldName="google_recaptcha_v2_site_key"
                                               fieldId="google_recaptcha_v2_site_key"
                                               :fieldValue="global_setting()->google_recaptcha_v2_site_key"
@@ -43,7 +43,7 @@
                             </div>
                             <div class="col-lg-5">
                                 <x-forms.label class="mt-3" fieldId="google_recaptcha_secret"
-                                               fieldLabel="Google Recaptcha V2 Secret" fieldRequired="true">
+                                               fieldLabel="__('placeholders.mobile')" fieldRequired="true">
                                 </x-forms.label>
                                 <x-forms.input-group>
 

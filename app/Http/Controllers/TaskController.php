@@ -752,7 +752,7 @@ class TaskController extends AccountBaseController
         $taskuserData = [];
 
         $usersData = $this->task->users;
-        
+
         foreach ($usersData as $user) {
 
             $url = route('employees.show', [ $user->user_id ?? $user->id]);

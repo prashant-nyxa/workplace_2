@@ -76,8 +76,6 @@ class AppSettingController extends AccountBaseController
     // phpcs:ignore
     public function update(UpdateAppSetting $request, $id)
     {
-        config(['filesystems.default' => 'local']);
-
         $tab = request('page');
 
         switch ($tab) {

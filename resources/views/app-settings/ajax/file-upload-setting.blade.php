@@ -70,7 +70,7 @@
                 @lang('modules.accountSettings.allowedFileType') <sup class="f-14">*</sup>
             </label>
             <textarea type="text" name="allowed_file_types" id="allowed_file_types"
-                      placeholder="e.g. application/x-zip-compressed"
+                      placeholder=@lang('placeholders.fileSetting')
                       class="form-control f-14">{{ global_setting()->allowed_file_types }}</textarea>
         </div>
 

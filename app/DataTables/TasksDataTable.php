@@ -165,8 +165,8 @@ class TasksDataTable extends BaseDataTable
                 }
                 elseif ($row->completed_on->isToday()) {
                     return '<span class="text-success">' . __('app.today') . '</span>';
-                }
 
+                }
                 return '<span>' . $row->completed_on->translatedFormat($this->company->date_format) . '</span>';
             }
         );
@@ -388,7 +388,7 @@ class TasksDataTable extends BaseDataTable
         // CustomField For export
         $customFieldColumns = CustomField::customFieldData($datatables, Task::CUSTOM_FIELD_MODEL);
 
-        $datatables->rawColumns(array_merge(['short_code', 'board_column', 'action', 'clientName', 'due_date', 'users', 'heading', 'check', 'timeLogged', 'timer', 'start_date'], $customFieldColumns));
+        $datatables->rawColumns(array_merge(['short_code', 'board_column','completed_on', 'action', 'clientName', 'due_date', 'users', 'heading', 'check', 'timeLogged', 'timer', 'start_date'], $customFieldColumns));
 
         return $datatables;
     }
@@ -436,7 +436,7 @@ class TasksDataTable extends BaseDataTable
         $model->leftJoin('users as creator_user', 'creator_user.id', '=', 'tasks.created_by')
             ->leftJoin('task_labels', 'task_labels.task_id', '=', 'tasks.id')
             ->selectRaw(
-                'tasks.id, tasks.task_short_code, tasks.start_date, tasks.added_by, projects.project_name, projects.project_admin, tasks.heading, client.name as clientName, creator_user.name as created_by, creator_user.image as created_image, tasks.board_column_id,
+                'tasks.id, tasks.completed_on, tasks.task_short_code, tasks.start_date, tasks.added_by, projects.project_name, projects.project_admin, tasks.heading, client.name as clientName, creator_user.name as created_by, creator_user.image as created_image, tasks.board_column_id,
              tasks.due_date, taskboard_columns.column_name as board_column, taskboard_columns.label_color,
               tasks.project_id, tasks.is_private ,( select count("id") from pinned where pinned.task_id = tasks.id and pinned.user_id = ' . user()->id . ') as pinned_task'
             )

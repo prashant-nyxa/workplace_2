@@ -2071,5 +2071,6 @@ return array (
         'UnitTypeName' => 'Unit Types',
         'unitType' => 'Unit Type'
     ),
-    'addIpAddress' => 'Add IP Address'
+    'addIpAddress' => 'Add IP Address',
+    'chooseGoogleRecaptcha' => 'Choose Google Recaptcha Version',
 );

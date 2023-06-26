@@ -171,7 +171,7 @@ class   TicketDataTable extends BaseDataTable
 
         });
         $datatables->editColumn('updated_at', function ($row) {
-            return $row->updated_at->timezone($this->company->timezone)->translatedFormat($this->company->date_format . ' ' . $this->company->time_format);
+            return $row->created_at->timezone($this->company->timezone)->translatedFormat($this->company->date_format . ' ' . $this->company->time_format);
         });
         $datatables->setRowId(function ($row) {
             return 'row-' . $row->id;

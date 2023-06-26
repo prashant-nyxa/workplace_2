@@ -1023,4 +1023,13 @@ return array (
     'order_success' => 'Order successful',
     'pay' => 'Pay',
     'fileNotUploaded' => 'File not uploaded successfully',
+    'free' => 'Free',
+    'removeFile' => 'Remove File',
+    'Cash' => 'Cash',
+    'Medium' => 'Medium',
+    'monthly' => 'Monthly',
+    'mtarter' => 'Starter',
+    'larger' => 'Larger',
+    'dropFileToUpload' => 'Drop files here to upload',
+
 );

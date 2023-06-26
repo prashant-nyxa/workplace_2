@@ -136,4 +136,7 @@ return array(
     'min' => 'Min',
     'max' => 'Max',
     'consent_description' => 'consent description',
+    'recaptchaV2' => 'e.g. 6LeL_s8ZAAAAAMVC2clQdxxxXXXxxxxxXXX',
+    'fileSetting' => 'e.g. application/x-zip-compressed',
+    'searchForCompany' => 'Search For A Compnay',
 );

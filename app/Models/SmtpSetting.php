@@ -59,7 +59,8 @@ class SmtpSetting extends BaseModel
 
         try {
 
-            $transport = new EsmtpTransport($this->mail_host, $this->mail_port, false);
+            $tls = $this->mail_encryption === 'ssl';
+            $transport = new EsmtpTransport($this->mail_host, $this->mail_port, $tls);
             $transport->setUsername($this->mail_username);
             $transport->setPassword($this->mail_password);
             $transport->start();

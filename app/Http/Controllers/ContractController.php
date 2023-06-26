@@ -432,7 +432,7 @@ class ContractController extends AccountBaseController
             Files::createDirectoryIfNotExist('contract/sign');
 
             File::put(public_path() . '/' . Files::UPLOAD_FOLDER . '/contract/sign/' . $imageName, base64_decode($image));
-            Files::uploadLocalFile($imageName, 'contract/sign', $this->contract->company_id);
+            Files::uploadLocalFile($imageName, 'contract/sign', $contract->company_id);
         }
         else {
             if ($request->hasFile('image')) {
@@ -464,7 +464,7 @@ class ContractController extends AccountBaseController
         else {
             $projects = Project::all();
         }
-        
+
         $options = BaseModel::options($projects, null, 'project_name');
 
         return Reply::dataOnly(['status' => 'success', 'data' => $options]);
